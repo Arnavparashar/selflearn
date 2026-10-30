@@ -1,0 +1,33 @@
+paths:
+  raw_dir: data/raw
+  db_dir: data/db
+  tasks_file: tasks/tasks.jsonl
+  splits_file: tasks/splits.json
+  store_path: runs/huntloop.sqlite
+datasets_manifest: config/datasets.yaml
+download_timeout_s: 60
+agent:
+  max_steps: 15
+  max_result_rows: 200
+  query_timeout_s: 10
+  retrieval_top_k: 5
+  memory_token_budget: 1500
+improve:
+  reference_attempts: 3
+  min_cluster_size: 3
+  decay_after_tasks: 20
+gates:
+  max_item_chars: 1200
+  near_duplicate_jaccard: 0.85
+  gold_sql_ngram: 12
+models:
+  actor:
+    base_url: http://localhost:11434/v1
+    model: qwen3:8b
+    api_key_env: null
+    timeout_s: 120
+  reflector:
+    base_url: https://integrate.api.nvidia.com/v1
+    model: CHANGE_ME
+    api_key_env: NVIDIA_API_KEY
+    timeout_s: 120

@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "huntloop"
+version = "0.1.0"
+description = "A self-evolving threat hunting agent that learns from its failures behind quality and regression gates."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Arnav Parashar" }]
+dependencies = [
+  "pydantic>=2.14",
+  "pyyaml>=6.0.3",
+  "typer>=0.27",
+  "httpx>=0.28.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff==0.17.3",
+  "mypy==2.4.1",
+  "pytest>=9.2",
+  "pytest-cov>=7.1",
+  "pre-commit>=4.7",
+  "types-PyYAML",
+]
+
+[project.scripts]
+huntloop = "huntloop.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/huntloop"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "C4", "SIM", "PTH", "PT", "RUF", "S", "ANN", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "ANN", "D"]
+
+[tool.ruff.format]
+line-ending = "lf"
+docstring-code-format = true
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --cov=huntloop --cov-report=term-missing"
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

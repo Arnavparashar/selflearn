@@ -1,0 +1,30 @@
+source_base_url: https://raw.githubusercontent.com/OTRF/Security-Datasets/master/
+datasets:
+- id: psh_lsass_memory_dump_comsvcs
+  tactic: TA0006
+  repo_path: datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip
+  sha256: 0af9e920220d746432f0972be83ad057629695540aecd68c15869d190786e1ae
+- id: empire_launcher_vbs
+  tactic: TA0002
+  repo_path: datasets/atomic/windows/execution/host/empire_launcher_vbs.zip
+  sha256: 812da270cf8cda6f1948fb6275410f15dc1794d0bd6b623c9c25b2518285019c
+- id: empire_schtasks_creation_standard_user
+  tactic: TA0003
+  repo_path: datasets/atomic/windows/persistence/host/empire_schtasks_creation_standard_user.zip
+  sha256: b073a18420c90394cd2b6ad7589c78d90eba32dc155ed04b12ac824a8fc591b4
+- id: empire_uac_shellapi_fodhelper
+  tactic: TA0004
+  repo_path: datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip
+  sha256: b8cc7aae826f5e4aea3ea47b2b6db69b062c39201de8de9621d5081622d3c504
+- id: covenant_installutil
+  tactic: TA0005
+  repo_path: datasets/atomic/windows/defense_evasion/host/covenant_installutil.zip
+  sha256: 9be5698bd46e2869b34d0a6ef712725d1e611eb32d87d2d29f37c9e34872fabe
+- id: empire_shell_net_local_users
+  tactic: TA0007
+  repo_path: datasets/atomic/windows/discovery/host/empire_shell_net_local_users.zip
+  sha256: a2cf8016ad2a134f61aec5133bd0aa54f662aa4165f60b30f4204fd31787576c
+- id: covenant_psremoting_command
+  tactic: TA0008
+  repo_path: datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip
+  sha256: 4a2e0f9688c87a90b17b608ff38fb2230ceb7305ea0368703dcfe53269e3f096
