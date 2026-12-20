@@ -1,0 +1,230 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 1020,
+ "dataset": "empire_schtasks_creation_standard_user",
+ "f1": 0.0,
+ "gold_columns": [
+  "json_extract(raw_json, '$.TaskName')",
+  "json_extract(raw_json, '$.SubjectUserName')"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "\\MordorSchtask",
+   "pgustavo"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 182579.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "step_limit",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 59418,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_d5fc67be08f2",
+ "split": "learning",
+ "started_at": "2026-11-03T10:44:27.108+00:00",
+ "steps": 15,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%.schtask';"
+   },
+   "completion_tokens": 69,
+   "index": 1,
+   "latency_ms": 11734.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 3332,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 2,
+   "latency_ms": 11422.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 3422,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask';"
+   },
+   "completion_tokens": 67,
+   "index": 3,
+   "latency_ms": 11328.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 3512,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 4,
+   "latency_ms": 11688.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 3601,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 5,
+   "latency_ms": 11750.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 3691,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 6,
+   "latency_ms": 11875.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 3781,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 7,
+   "latency_ms": 12094.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 3871,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 8,
+   "latency_ms": 12109.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 3961,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 9,
+   "latency_ms": 12235.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 4051,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 10,
+   "latency_ms": 12406.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 4141,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 11,
+   "latency_ms": 12578.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 4231,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 12,
+   "latency_ms": 12688.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 4321,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 13,
+   "latency_ms": 12719.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 4411,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 14,
+   "latency_ms": 12797.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 4501,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_events.file_path AS task_name, process_events.user AS account_name FROM file_events JOIN process_events ON file_events.process_id = process_events.process_id WHERE file_events.action = 'create' AND file_events.file_path LIKE '%Schtask%';"
+   },
+   "completion_tokens": 68,
+   "index": 15,
+   "latency_ms": 13156.0,
+   "observation": "task_name | account_name\n(0 rows)",
+   "prompt_tokens": 4591,
+   "thought": "",
+   "tool": "run_sql"
+  }
+ ],
+ "submitted_columns": null,
+ "submitted_row_status": null,
+ "submitted_rows": null,
+ "submitted_sql": null,
+ "tactic": "TA0003",
+ "task_id": "persistence_006",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 184.3
+}

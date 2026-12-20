@@ -1,0 +1,84 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 95,
+ "dataset": "empire_launcher_vbs",
+ "f1": 1.0,
+ "gold_columns": [
+  "dst_ip",
+  "dst_port"
+ ],
+ "gold_row_status": [
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "10.10.10.5",
+   80
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 17719.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 7100,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_65b04ae7295d",
+ "split": "learning",
+ "started_at": "2026-11-03T10:37:37.388+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT dst_ip, dst_port FROM network_events WHERE process_id IN (SELECT process_id FROM process_events WHERE command_line LIKE '%-enc%')"
+   },
+   "completion_tokens": 48,
+   "index": 1,
+   "latency_ms": 9000.0,
+   "observation": "dst_ip | dst_port\n10.10.10.5 | 80\n(1 rows)",
+   "prompt_tokens": 3508,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT dst_ip, dst_port FROM network_events WHERE process_id IN (SELECT process_id FROM process_events WHERE command_line LIKE '%-enc%')"
+   },
+   "completion_tokens": 47,
+   "index": 2,
+   "latency_ms": 8719.0,
+   "observation": "Submitted. Verdict: passed.\ndst_ip | dst_port\n10.10.10.5 | 80\n(1 rows)",
+   "prompt_tokens": 3592,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "dst_ip",
+  "dst_port"
+ ],
+ "submitted_row_status": [
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "10.10.10.5",
+   80
+  ]
+ ],
+ "submitted_sql": "SELECT dst_ip, dst_port FROM network_events WHERE process_id IN (SELECT process_id FROM process_events WHERE command_line LIKE '%-enc%')",
+ "tactic": "TA0002",
+ "task_id": "execution_003",
+ "tier": "medium",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 17.7
+}

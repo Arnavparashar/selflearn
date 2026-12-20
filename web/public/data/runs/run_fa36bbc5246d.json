@@ -1,0 +1,89 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 213,
+ "dataset": "empire_schtasks_creation_standard_user",
+ "f1": 0.0,
+ "gold_columns": [
+  "substr(a, 1, instr(a, ' ') - 1)",
+  "substr(b, 1, instr(b, ' ') - 1)"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "DAILY",
+   "09:00"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 34406.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 6960,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_fa36bbc5246d",
+ "split": "learning",
+ "started_at": "2026-11-03T10:38:29.675+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT SUBSTR(command_line, INSTR(command_line, '/SC') + 3, INSTR(command_line, '/ST') - INSTR(command_line, '/SC') - 3) AS schedule_type, SUBSTR(command_line, INSTR(command_line, '/ST') + 3) AS start_time FROM process_events WHERE process_name = 'schtasks.exe' AND command_line LIKE '%/SC%/%ST%';"
+   },
+   "completion_tokens": 107,
+   "index": 1,
+   "latency_ms": 16937.0,
+   "observation": "schedule_type | start_time\n DAILY  |  09:00 /TN MordorSchtask /TR \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NonI -W hidden -c \\\"IEX ([Text.Encoding]::UNICODE.GetString([Convert]::FromBase64String((gp HKCU:\\Software\\Micr...\n DAILY  |  09:00 /TN MordorSchtask /TR \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NonI -W hidden -c \\\"IEX ([Text.Encoding]::UNICODE.GetString([Convert]::FromBase64String((gp HKCU:\\Software\\Micr...\n(2 rows)",
+   "prompt_tokens": 3339,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT SUBSTR(command_line, INSTR(command_line, '/SC') + 3, INSTR(command_line, '/ST') - INSTR(command_line, '/SC') - 3) AS schedule_type, SUBSTR(command_line, INSTR(command_line, '/ST') + 3) AS start_time FROM process_events WHERE process_name = 'schtasks.exe' AND command_line LIKE '%/SC%/%ST%';"
+   },
+   "completion_tokens": 106,
+   "index": 2,
+   "latency_ms": 17469.0,
+   "observation": "Submitted. Verdict: wrong_result.\nschedule_type | start_time\n DAILY  |  09:00 /TN MordorSchtask /TR \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NonI -W hidden -c \\\"IEX ([Text.Encoding]::UNICODE.GetString([Convert]::FromBase64String((gp HKCU:\\Software\\Micr...\n DAILY  |  09:00 /TN MordorSchtask /TR \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NonI -W hidden -c \\\"IEX ([Text.Encoding]::UNICODE.GetString([Convert]::FromBase64String((gp HKCU:\\Software\\Micr...\n(2 rows)",
+   "prompt_tokens": 3621,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "schedule_type",
+  "start_time"
+ ],
+ "submitted_row_status": [
+  "extra",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   " DAILY ",
+   " 09:00 /TN MordorSchtask /TR \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NonI -W hidden -c \\\"IEX ([Text.Encoding]::UNICODE.GetString([Convert]::FromBase64String((gp HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion debug).debug)))\\\"\""
+  ],
+  [
+   " DAILY ",
+   " 09:00 /TN MordorSchtask /TR \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NonI -W hidden -c \\\"IEX ([Text.Encoding]::UNICODE.GetString([Convert]::FromBase64String((gp HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion debug).debug)))\\\"\""
+  ]
+ ],
+ "submitted_sql": "SELECT SUBSTR(command_line, INSTR(command_line, '/SC') + 3, INSTR(command_line, '/ST') - INSTR(command_line, '/SC') - 3) AS schedule_type, SUBSTR(command_line, INSTR(command_line, '/ST') + 3) AS start_time FROM process_events WHERE process_name = 'schtasks.exe' AND command_line LIKE '%/SC%/%ST%';",
+ "tactic": "TA0003",
+ "task_id": "persistence_004",
+ "tier": "medium",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 34.4
+}

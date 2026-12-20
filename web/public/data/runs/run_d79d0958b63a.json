@@ -1,0 +1,94 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 81,
+ "dataset": "covenant_psremoting_command",
+ "f1": 1.0,
+ "gold_columns": [
+  "host",
+  "COUNT(*)"
+ ],
+ "gold_row_status": [
+  "matched",
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "MORDORDC.theshire.local",
+   10
+  ],
+  [
+   "WORKSTATION6.theshire.local",
+   5
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 15470.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 7117,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_d79d0958b63a",
+ "split": "learning",
+ "started_at": "2026-11-03T10:41:54.188+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT host, COUNT(*) as count FROM logon_events WHERE logon_type = 3 GROUP BY host;"
+   },
+   "completion_tokens": 41,
+   "index": 1,
+   "latency_ms": 7766.0,
+   "observation": "host | count\nMORDORDC.theshire.local | 10\nWORKSTATION6.theshire.local | 5\n(2 rows)",
+   "prompt_tokens": 3517,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT host, COUNT(*) as count FROM logon_events WHERE logon_type = 3 GROUP BY host;"
+   },
+   "completion_tokens": 40,
+   "index": 2,
+   "latency_ms": 7704.0,
+   "observation": "Submitted. Verdict: passed.\nhost | count\nMORDORDC.theshire.local | 10\nWORKSTATION6.theshire.local | 5\n(2 rows)",
+   "prompt_tokens": 3600,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "host",
+  "count"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "MORDORDC.theshire.local",
+   10
+  ],
+  [
+   "WORKSTATION6.theshire.local",
+   5
+  ]
+ ],
+ "submitted_sql": "SELECT host, COUNT(*) as count FROM logon_events WHERE logon_type = 3 GROUP BY host;",
+ "tactic": "TA0008",
+ "task_id": "lateral_movement_005",
+ "tier": "medium",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 15.5
+}

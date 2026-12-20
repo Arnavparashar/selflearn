@@ -1,0 +1,80 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2b",
+ "completion_tokens": 65,
+ "dataset": "empire_uac_shellapi_fodhelper",
+ "f1": 1.0,
+ "gold_columns": [
+  "key_path"
+ ],
+ "gold_row_status": [
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "HKU\\S-1-5-21-3125456671-949036322-3048627137-1104_Classes\\ms-settings\\Shell\\Open\\command"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 16578.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 7236,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_83dd5135ff2f",
+ "split": "test",
+ "started_at": "2026-11-03T11:40:22.267+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT key_path FROM registry_events WHERE value_name = 'DelegateExecute';"
+   },
+   "completion_tokens": 33,
+   "index": 1,
+   "latency_ms": 9140.0,
+   "observation": "key_path\nHKU\\S-1-5-21-3125456671-949036322-3048627137-1104_Classes\\ms-settings\\Shell\\Open\\command\n(1 rows)",
+   "prompt_tokens": 3563,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT key_path FROM registry_events WHERE value_name = 'DelegateExecute';"
+   },
+   "completion_tokens": 32,
+   "index": 2,
+   "latency_ms": 7438.0,
+   "observation": "Submitted. Verdict: passed.\nkey_path\nHKU\\S-1-5-21-3125456671-949036322-3048627137-1104_Classes\\ms-settings\\Shell\\Open\\command\n(1 rows)",
+   "prompt_tokens": 3673,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "key_path"
+ ],
+ "submitted_row_status": [
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "HKU\\S-1-5-21-3125456671-949036322-3048627137-1104_Classes\\ms-settings\\Shell\\Open\\command"
+  ]
+ ],
+ "submitted_sql": "SELECT key_path FROM registry_events WHERE value_name = 'DelegateExecute';",
+ "tactic": "TA0004",
+ "task_id": "priv_esc_002",
+ "tier": "easy",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 16.6
+}

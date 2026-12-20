@@ -89,7 +89,7 @@ Raw event JSON is messy (fields vary by event type). The loader flattens it into
 
 | Table | Columns |
 |---|---|
-| `process_events` | event_id, ts, host, source, user, process_guid, process_name, process_id, parent_process_guid, parent_process_name, parent_process_id, command_line |
+| `process_events` | event_id, ts, host, source, user, process_guid, process_name, process_path, process_id, parent_process_guid, parent_process_name, parent_process_path, parent_process_id, command_line |
 | `network_events` | event_id, ts, host, process_guid, process_id, src_ip, src_port, dst_ip, dst_port, protocol |
 | `logon_events` | event_id, ts, host, user, logon_type, source_ip, status |
 | `file_events` | event_id, ts, host, process_guid, process_id, file_path, action |
@@ -101,6 +101,7 @@ Rules the columns follow:
 - **`event_id`** is the record's position after sorting by `(ts, source file name, line number)`. It is the primary key of `raw_events` and is shared by the typed row built from the same record, so `JOIN raw_events USING (event_id)` gives the channel and Windows event id of any typed row.
 - **`ts`** is UTC text `YYYY-MM-DD HH:MM:SS.fff`. Sysmon events carry true UTC. Security events carry only local time, so the loader adds the UTC offset learned from the same host's Sysmon events. A host with no Sysmon events has no offset to learn, so its events use the collector's `@timestamp` instead (true UTC, but the time the collector received the event, typically a second or two late); these are counted in the load report.
 - **`source`** (`process_events`) is `sysmon` (event 1) or `security` (event 4688). A launch audited by both appears twice, once per source.
+- **`process_name` and `process_path`** (and the `parent_` pair) split an image path in two. `process_name` is the file name only (`schtasks.exe`), the text after the last backslash or slash. `process_path` is the full path as logged (`C:\Windows\System32\schtasks.exe`). A value with no separator is the same in both. Filter on the name to find a program; return the path when a question asks for the image path. (`process_access_events.source_image` and `target_image` stay full paths.)
 - **`process_guid`** columns come from Sysmon's `ProcessGuid` fields and are unique per process. They are NULL for Security events. `process_id` can be reused by Windows and is missing from some Sysmon records (older datasets), so join on guids when both sides have one.
 - **`process_access_events`** holds Sysmon event 10 (one process opening another), the signal behind LSASS credential-dump hunts. `granted_access` is text such as `0x1410`.
 - **`action`** values: `file_events` create, delete, delete_detected; `registry_events` create_key, delete_key, delete_value, set_value, rename_key (NULL when the source does not say).
@@ -135,13 +136,19 @@ Authoring: draft questions and gold SQL with an LLM, then **run and check every 
 
 ### 5.4 Splits (fixed, never shuffled after creation)
 
-| Split | Size | Used for |
-|---|---|---|
-| Learning stream | ~60 | The agent runs these in order and learns from them |
-| Regression set | ~25 | Gate 2 checks against these. Never learned from |
-| Held-out test | ~35 | Final reported numbers only. Never learned from, never used by gates |
+The held-out test is a **dataset holdout**: whole datasets are reserved for it, so no test task shares an attack recording (hosts, process guids, paths, command lines) with anything the agent learns from or the gates check. The splits are stored in `tasks/splits.json`.
 
-Splits are stratified by tier and tactic so each split has the same difficulty mix.
+| Split | Pilot size (40 tasks) | Datasets | Used for |
+|---|---|---|---|
+| Learning stream | 20 (6 easy, 9 medium, 5 hard) | The 5 non-held-out datasets | The agent runs these in order (easy, then medium, then hard) and learns from them |
+| Regression set | 9 (3 easy, 4 medium, 2 hard) | Same 5 datasets, every one represented | Gate 2 checks against these. Never learned from |
+| Held-out test | 11 (4 easy, 4 medium, 3 hard) | `empire_uac_shellapi_fodhelper` (TA0004) and `empire_shell_net_local_users` (TA0007), every task of both | Final reported numbers only. Never learned from, never used by gates |
+
+- **Held out entirely:** all 6 tasks of `empire_uac_shellapi_fodhelper` and all 5 of `empire_shell_net_local_users` are in the test split. Neither dataset appears in learning or regression.
+- **Learning and regression:** the tasks of the other five datasets (`psh_lsass_memory_dump_comsvcs`, `empire_launcher_vbs`, `empire_schtasks_creation_standard_user`, `covenant_installutil`, `covenant_psremoting_command`), split about 70/30 and stratified by tier. Each split contains every tier.
+- **Stratification:** within the five datasets, learning and regression follow the same tier mix. Tactic is no longer stratified: the test covers two whole tactics and the other five tactics feed learning and regression, so the test measures transfer to unseen attack types as well as unseen recordings.
+- **Sizes:** the 40-task pilot set uses these sizes. When the set grows toward the ~120 target in 5.3, the same dataset holdout applies and the sizes scale; the three splits stay disjoint.
+- **Caveat:** the test tier mix (4/4/3) differs a little from the learning mix, because the held-out datasets are chosen whole rather than by tier. Compare Baseline and Frozen on the same test split, never across splits.
 
 ---
 
@@ -211,7 +218,7 @@ Priority: **M** = must (v1), **S** = should (v1 if time), **C** = could (v2).
 | D1 | Loader converts selected OTRF datasets into the normalized schema, one SQLite file each, with row counts logged | M |
 | D2 | Loader is deterministic: same input gives byte-identical DB | M |
 | D3 | Task file validator runs every gold SQL and confirms the stored gold result hash | M |
-| D4 | Splits stored in a fixed file, stratified by tier and tactic | M |
+| D4 | Splits stored in a fixed file. Whole datasets are held out for the test split; learning and regression are split about 70/30, stratified by tier (see 5.4) | M |
 | D5 | Schema summary (tables, columns, types, 3 sample rows) generated per DB for the agent prompt | M |
 
 ### 7.2 Agent runtime
@@ -227,7 +234,7 @@ Priority: **M** = must (v1), **S** = should (v1 if time), **C** = could (v2).
 ### 7.3 Verification
 | ID | Requirement | P |
 |---|---|---|
-| V1 | Pass = submitted result set equals gold result set (order-insensitive unless the question asks for ordering, normalized types) | M |
+| V1 | Pass = the submitted rows equal the gold rows as multisets: duplicates count, so a missing `DISTINCT` fails; column names are ignored; values are normalized. Row order matters only for a task marked `ordered` | M |
 | V2 | Secondary score: row-level precision, recall and F1 against gold, for partial credit analysis | M |
 | V3 | Verifier never sees or leaks gold SQL to the agent | M |
 
@@ -276,7 +283,7 @@ Priority: **M** = must (v1), **S** = should (v1 if time), **C** = could (v2).
 ### 7.9 CLI and dashboard
 | ID | Requirement | P |
 |---|---|---|
-| I1 | CLI commands: `load-data`, `validate-tasks`, `run --mode {baseline,frozen,learn} --split ...`, `eval`, `show-trace <id>`, `list-memory`, `rollback` | M |
+| I1 | CLI commands. Built: `download`, `load-data`, `schema`, `sql`, `validate-tasks`, `run --mode baseline --split ... --batch NAME`, `report --batch NAME`, `show-trace <id>`, `list-memory`, `rollback`. Planned: `run --mode {learn,frozen}` (weeks 3 to 5) and `eval` (week 5) | M |
 | I2 | One command reproduces the headline results end to end | M |
 | I3 | Dashboard pages: learning curve, run browser with trace view, memory and skills browser with evidence links, gate decision log | M |
 | I4 | Dashboard reads only from the trace and memory stores, no logic of its own | M |
@@ -286,36 +293,38 @@ Priority: **M** = must (v1), **S** = should (v1 if time), **C** = could (v2).
 
 ## 8. Data models
 
-**Memory item**
+**Memory item.** One model (`MemoryItem`, `src/huntloop/memory/models.py`) covers both lessons and skills; `kind` tells them apart. Item versions and store versions are not fields of the item: the memory store keeps every version of every item and every store version's membership (see `architecture.md`, section 9).
 ```json
 {
   "id": "mem_0042",
-  "version": 7,
-  "type": "lesson",
+  "kind": "lesson",
   "title": "Check parent process chain before concluding",
   "description": "For credential dumping hunts, the dumping process is often spawned by a renamed tool",
-  "content": "Join process_events to itself on parent_process_id and walk up at least two levels before submitting.",
+  "content": "Join process_events to itself on parent_process_guid and walk up at least two levels before submitting.",
   "bucket": "planning",
   "attack_tactics": ["TA0006"],
-  "source_traces": ["run_118", "run_131", "run_140"],
-  "uses": 0, "uses_in_pass": 0, "uses_in_fail": 0,
-  "created_at": "...", "last_used_at": null,
-  "status": "active"
+  "source_traces": ["run_118", "run_131", "run_140"]
 }
 ```
+`bucket` is one of `tool_usage`, `reasoning`, `planning`, `one_off`. `source_traces` must not be empty (every item links to the traces it came from, U2).
 
-**Skill**
+**Skill** (a `MemoryItem` with `kind: "skill"`). It adds `params` and `sql_template`; `content` must equal `sql_template`, and the `{name}` placeholders in the template must match `params` exactly.
 ```json
 {
   "id": "skill_parent_chain",
-  "version": 2,
+  "kind": "skill",
   "title": "Walk process parent chain",
-  "params": ["host", "process_id", "depth"],
-  "sql_template": "WITH RECURSIVE chain AS (...) SELECT ...",
-  "verified_in_traces": ["run_140"],
-  "status": "active"
+  "description": "Walk up the parent chain of a process by guid",
+  "content": "WITH RECURSIVE chain AS (...) SELECT ...",
+  "bucket": "planning",
+  "attack_tactics": [],
+  "source_traces": ["run_140"],
+  "params": ["host", "guid", "depth"],
+  "sql_template": "WITH RECURSIVE chain AS (...) SELECT ..."
 }
 ```
+
+**Planned fields** (not in the model yet; they arrive with requirement M4 (helpfulness score) and the curator, week 4): usage counters `uses`, `uses_in_pass`, `uses_in_fail` and `last_used_at` for the helpfulness score; `created_at`; `status` (`active` or retired by the curator); and, for skills, `verified_in_traces` (U3, the passing runs in which the template ran).
 
 **Gate decision**
 ```json

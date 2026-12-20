@@ -1,0 +1,106 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 142,
+ "dataset": "psh_lsass_memory_dump_comsvcs",
+ "f1": 1.0,
+ "gold_columns": [
+  "access_mask",
+  "accesses"
+ ],
+ "gold_row_status": [
+  "matched",
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "0x1410",
+   1
+  ],
+  [
+   "0x1fffff",
+   1
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 27313.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 8383,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_c59b2b15066e",
+ "split": "regression",
+ "started_at": "2026-11-03T09:48:31.775+00:00",
+ "steps": 3,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT granted_access, COUNT(*) AS count FROM process_access_events WHERE target_image = 'C:\\\\windows\\\\System32\\\\lsass.exe' GROUP BY granted_access;"
+   },
+   "completion_tokens": 54,
+   "index": 1,
+   "latency_ms": 10047.0,
+   "observation": "granted_access | count\n(0 rows)",
+   "prompt_tokens": 2716,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT granted_access, COUNT(*) AS count FROM process_access_events WHERE target_image LIKE '%lsass.exe%' GROUP BY granted_access;"
+   },
+   "completion_tokens": 44,
+   "index": 2,
+   "latency_ms": 8594.0,
+   "observation": "granted_access | count\n0x1410 | 1\n0x1fffff | 1\n(2 rows)",
+   "prompt_tokens": 2791,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT granted_access, COUNT(*) AS count FROM process_access_events WHERE target_image LIKE '%lsass.exe%' GROUP BY granted_access;"
+   },
+   "completion_tokens": 44,
+   "index": 3,
+   "latency_ms": 8672.0,
+   "observation": "Submitted. Verdict: passed.\ngranted_access | count\n0x1410 | 1\n0x1fffff | 1\n(2 rows)",
+   "prompt_tokens": 2876,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "granted_access",
+  "count"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "0x1410",
+   1
+  ],
+  [
+   "0x1fffff",
+   1
+  ]
+ ],
+ "submitted_sql": "SELECT granted_access, COUNT(*) AS count FROM process_access_events WHERE target_image LIKE '%lsass.exe%' GROUP BY granted_access;",
+ "tactic": "TA0006",
+ "task_id": "cred_access_004",
+ "tier": "medium",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 27.4
+}

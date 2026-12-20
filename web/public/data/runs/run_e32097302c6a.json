@@ -1,0 +1,100 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2b",
+ "completion_tokens": 83,
+ "dataset": "empire_uac_shellapi_fodhelper",
+ "f1": 1.0,
+ "gold_columns": [
+  "host",
+  "logon_type",
+  "COUNT(*)"
+ ],
+ "gold_row_status": [
+  "matched",
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "MORDORDC.theshire.local",
+   3,
+   2
+  ],
+  [
+   "WORKSTATION5.theshire.local",
+   5,
+   2
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 17406.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 7237,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_e32097302c6a",
+ "split": "test",
+ "started_at": "2026-11-03T11:41:09.540+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT host, logon_type, COUNT(*) AS count FROM logon_events GROUP BY host, logon_type;"
+   },
+   "completion_tokens": 42,
+   "index": 1,
+   "latency_ms": 8656.0,
+   "observation": "host | logon_type | count\nMORDORDC.theshire.local | 3 | 2\nWORKSTATION5.theshire.local | 5 | 2\n(2 rows)",
+   "prompt_tokens": 3572,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT host, logon_type, COUNT(*) AS count FROM logon_events GROUP BY host, logon_type;"
+   },
+   "completion_tokens": 41,
+   "index": 2,
+   "latency_ms": 8750.0,
+   "observation": "Submitted. Verdict: passed.\nhost | logon_type | count\nMORDORDC.theshire.local | 3 | 2\nWORKSTATION5.theshire.local | 5 | 2\n(2 rows)",
+   "prompt_tokens": 3665,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "host",
+  "logon_type",
+  "count"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "MORDORDC.theshire.local",
+   3,
+   2
+  ],
+  [
+   "WORKSTATION5.theshire.local",
+   5,
+   2
+  ]
+ ],
+ "submitted_sql": "SELECT host, logon_type, COUNT(*) AS count FROM logon_events GROUP BY host, logon_type;",
+ "tactic": "TA0004",
+ "task_id": "priv_esc_004",
+ "tier": "medium",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 17.4
+}

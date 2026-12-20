@@ -1,0 +1,128 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 465,
+ "dataset": "covenant_psremoting_command",
+ "f1": 1.0,
+ "gold_columns": [
+  "process_path"
+ ],
+ "gold_row_status": [
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\wsmprovhost.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 82391.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 23391,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_b1d531b76eb2",
+ "split": "learning",
+ "started_at": "2026-11-03T10:40:31.754+00:00",
+ "steps": 6,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT logon_events.ts, logon_events.user, logon_events.host, logon_events.logon_type FROM logon_events WHERE logon_events.user = 'pgustavo' AND logon_events.host = 'WORKSTATION6.theshire.local' AND logon_events.logon_type = 3 ORDER BY logon_events.ts LIMIT 1;"
+   },
+   "completion_tokens": 91,
+   "index": 1,
+   "latency_ms": 15250.0,
+   "observation": "ts | user | host | logon_type\n(0 rows)",
+   "prompt_tokens": 3542,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT logon_events.ts, logon_events.user, logon_events.host, logon_events.logon_type FROM logon_events WHERE logon_events.user = 'pgustavo' AND logon_events.host = 'WORKSTATION6.theshire.local' AND logon_events.logon_type = 3 ORDER BY logon_events.ts LIMIT 1;"
+   },
+   "completion_tokens": 90,
+   "index": 2,
+   "latency_ms": 14938.0,
+   "observation": "ts | user | host | logon_type\n(0 rows)",
+   "prompt_tokens": 3658,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT * FROM logon_events WHERE user = 'pgustavo' AND host = 'WORKSTATION6.theshire.local' AND logon_type = 3;"
+   },
+   "completion_tokens": 52,
+   "index": 3,
+   "latency_ms": 9562.0,
+   "observation": "event_id | ts | host | user | logon_type | source_ip | status\n(0 rows)",
+   "prompt_tokens": 3774,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT * FROM logon_events WHERE host = 'WORKSTATION6.theshire.local' AND logon_type = 3;"
+   },
+   "completion_tokens": 44,
+   "index": 4,
+   "latency_ms": 8516.0,
+   "observation": "event_id | ts | host | user | logon_type | source_ip | status\n572 | 2020-08-06 15:56:22.000 | WORKSTATION6.theshire.local | THESHIRE.LOCAL\\pgustavo | 3 | NULL | success\n847 | 2020-08-06 15:56:24.000 | WORKSTATION6.theshire.local | THESHIRE.LOCAL\\pgustavo | 3 | NULL | success\n920 | 2020-08-06 15:56:24.000 | WORKSTATION6.theshire.local | THESHIRE.LOCAL\\pgustavo | 3 | NULL | success\n3196 | 2020-08-06 15:56:34.000 | WORKSTATION6.theshire.local | THESHIRE.LOCAL\\pgustavo | 3 | NULL | success\n3207 | 2020-08-06 15:56:34.000 | WORKSTATION6.theshire.local | THESHIRE.LOCAL\\pgustavo | 3 | NULL | success\n(5 rows)",
+   "prompt_tokens": 3860,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_path FROM process_events WHERE host = 'WORKSTATION6.theshire.local' AND ts BETWEEN '2020-08-06 15:56:22.000' AND '2020-08-06 15:56:24.000';"
+   },
+   "completion_tokens": 92,
+   "index": 5,
+   "latency_ms": 16734.0,
+   "observation": "process_path\nC:\\Windows\\System32\\wsmprovhost.exe\nC:\\Windows\\System32\\wsmprovhost.exe\n(2 rows)",
+   "prompt_tokens": 4210,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT process_events.process_path FROM process_events WHERE host = 'WORKSTATION6.theshire.local' AND ts BETWEEN '2020-08-06 15:56:22.000' AND '2020-08-06 15:56:24.000' LIMIT 1;"
+   },
+   "completion_tokens": 96,
+   "index": 6,
+   "latency_ms": 17391.0,
+   "observation": "Submitted. Verdict: passed.\nprocess_path\nC:\\Windows\\System32\\wsmprovhost.exe\n(1 rows)",
+   "prompt_tokens": 4347,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "process_path"
+ ],
+ "submitted_row_status": [
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\System32\\wsmprovhost.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT process_events.process_path FROM process_events WHERE host = 'WORKSTATION6.theshire.local' AND ts BETWEEN '2020-08-06 15:56:22.000' AND '2020-08-06 15:56:24.000' LIMIT 1;",
+ "tactic": "TA0008",
+ "task_id": "lateral_movement_004",
+ "tier": "medium",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 82.4
+}

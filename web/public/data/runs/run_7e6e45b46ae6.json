@@ -1,0 +1,84 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 83,
+ "dataset": "empire_launcher_vbs",
+ "f1": 0.0,
+ "gold_columns": [
+  "process_path"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\whoami.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 15953.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 7114,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_7e6e45b46ae6",
+ "split": "learning",
+ "started_at": "2026-11-03T10:37:55.124+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT process_path FROM process_events WHERE command_line LIKE '%-enc%' AND process_name != 'conhost.exe';"
+   },
+   "completion_tokens": 42,
+   "index": 1,
+   "latency_ms": 8000.0,
+   "observation": "process_path\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n(2 rows)",
+   "prompt_tokens": 3508,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT process_path FROM process_events WHERE command_line LIKE '%-enc%' AND process_name != 'conhost.exe';"
+   },
+   "completion_tokens": 41,
+   "index": 2,
+   "latency_ms": 7953.0,
+   "observation": "Submitted. Verdict: wrong_result.\nprocess_path\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n(2 rows)",
+   "prompt_tokens": 3606,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "process_path"
+ ],
+ "submitted_row_status": [
+  "extra",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT process_path FROM process_events WHERE command_line LIKE '%-enc%' AND process_name != 'conhost.exe';",
+ "tactic": "TA0002",
+ "task_id": "execution_004",
+ "tier": "medium",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 16.0
+}

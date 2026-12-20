@@ -1,0 +1,100 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 117,
+ "dataset": "covenant_psremoting_command",
+ "f1": 0.2857142857142857,
+ "gold_columns": [
+  "dst_port"
+ ],
+ "gold_row_status": [
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   5985
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 23719.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.16666666666666666,
+ "prompt_tokens": 7085,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_f43885403aad",
+ "split": "learning",
+ "started_at": "2026-11-03T09:31:29.237+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT dst_port FROM network_events WHERE src_ip = '172.18.39.5' AND dst_ip = '172.18.39.6';"
+   },
+   "completion_tokens": 59,
+   "index": 1,
+   "latency_ms": 11531.0,
+   "observation": "dst_port\n5985\n5985\n5985\n5985\n5985\n5985\n(6 rows)",
+   "prompt_tokens": 3489,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT dst_port FROM network_events WHERE src_ip = '172.18.39.5' AND dst_ip = '172.18.39.6';"
+   },
+   "completion_tokens": 58,
+   "index": 2,
+   "latency_ms": 12188.0,
+   "observation": "Submitted. Verdict: wrong_result.\ndst_port\n5985\n5985\n5985\n5985\n5985\n5985\n(6 rows)",
+   "prompt_tokens": 3596,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "dst_port"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "extra",
+  "extra",
+  "extra",
+  "extra",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   5985
+  ],
+  [
+   5985
+  ],
+  [
+   5985
+  ],
+  [
+   5985
+  ],
+  [
+   5985
+  ],
+  [
+   5985
+  ]
+ ],
+ "submitted_sql": "SELECT dst_port FROM network_events WHERE src_ip = '172.18.39.5' AND dst_ip = '172.18.39.6';",
+ "tactic": "TA0008",
+ "task_id": "lateral_movement_002",
+ "tier": "easy",
+ "verification": {
+  "f1": 0.2857142857142857,
+  "passed": false,
+  "precision": 0.16666666666666666,
+  "recall": 1.0
+ },
+ "wall_s": 23.7
+}

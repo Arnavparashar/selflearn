@@ -1,0 +1,88 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 97,
+ "dataset": "empire_shell_net_local_users",
+ "f1": 1.0,
+ "gold_columns": [
+  "process_path"
+ ],
+ "gold_row_status": [
+  "matched",
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\net.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\net1.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 18047.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 7230,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_170fe238ff5c",
+ "split": "test",
+ "started_at": "2026-11-03T11:08:20.832+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT process_path FROM process_events WHERE host = 'WORKSTATION5.theshire.local' AND source = 'sysmon' ORDER BY ts ASC;"
+   },
+   "completion_tokens": 49,
+   "index": 1,
+   "latency_ms": 9125.0,
+   "observation": "process_path\nC:\\Windows\\System32\\net.exe\nC:\\Windows\\System32\\net1.exe\n(2 rows)",
+   "prompt_tokens": 3571,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT process_path FROM process_events WHERE host = 'WORKSTATION5.theshire.local' AND source = 'sysmon' ORDER BY ts ASC;"
+   },
+   "completion_tokens": 48,
+   "index": 2,
+   "latency_ms": 8922.0,
+   "observation": "Submitted. Verdict: passed.\nprocess_path\nC:\\Windows\\System32\\net.exe\nC:\\Windows\\System32\\net1.exe\n(2 rows)",
+   "prompt_tokens": 3659,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "process_path"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\System32\\net.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\net1.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT process_path FROM process_events WHERE host = 'WORKSTATION5.theshire.local' AND source = 'sysmon' ORDER BY ts ASC;",
+ "tactic": "TA0007",
+ "task_id": "discovery_003",
+ "tier": "easy",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 18.1
+}

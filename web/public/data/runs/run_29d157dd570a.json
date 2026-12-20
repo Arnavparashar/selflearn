@@ -1,0 +1,84 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2b",
+ "completion_tokens": 105,
+ "dataset": "empire_shell_net_local_users",
+ "f1": 0.0,
+ "gold_columns": [
+  "substr(rest, 1, instr(rest, '\"') - 1)",
+  "account"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "net user",
+   "pgustavo"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 20048.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 7267,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_29d157dd570a",
+ "split": "test",
+ "started_at": "2026-11-03T11:45:22.605+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT command_line, user FROM process_events WHERE host = 'WORKSTATION5.theshire.local' AND source = 'security' AND process_name = 'net.exe';"
+   },
+   "completion_tokens": 53,
+   "index": 1,
+   "latency_ms": 9985.0,
+   "observation": "command_line | user\n\"C:\\windows\\system32\\net.exe\" user | THESHIRE\\pgustavo\n(1 rows)",
+   "prompt_tokens": 3587,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT command_line, user FROM process_events WHERE host = 'WORKSTATION5.theshire.local' AND source = 'security' AND process_name = 'net.exe';"
+   },
+   "completion_tokens": 52,
+   "index": 2,
+   "latency_ms": 10063.0,
+   "observation": "Submitted. Verdict: wrong_result.\ncommand_line | user\n\"C:\\windows\\system32\\net.exe\" user | THESHIRE\\pgustavo\n(1 rows)",
+   "prompt_tokens": 3680,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "command_line",
+  "user"
+ ],
+ "submitted_row_status": [
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "\"C:\\windows\\system32\\net.exe\" user",
+   "THESHIRE\\pgustavo"
+  ]
+ ],
+ "submitted_sql": "SELECT command_line, user FROM process_events WHERE host = 'WORKSTATION5.theshire.local' AND source = 'security' AND process_name = 'net.exe';",
+ "tactic": "TA0007",
+ "task_id": "discovery_004",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 20.1
+}

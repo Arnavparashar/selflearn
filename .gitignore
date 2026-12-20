@@ -23,8 +23,8 @@ env/
 htmlcov/
 
 # Project data (never commit log data or stores)
-data/
-runs/
+/data/
+/runs/
 *.sqlite
 *.db
 

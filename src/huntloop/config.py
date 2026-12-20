@@ -7,6 +7,7 @@ budgets, model ids and paths. Unknown keys fail loudly so typos are caught at lo
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict
@@ -43,6 +44,9 @@ class AgentConfig(_Strict):
     query_timeout_s: float
     retrieval_top_k: int
     memory_token_budget: int
+    temperature: float = 0.0
+    max_reply_tokens: int = 1024
+    max_observation_chars: int = 1500
 
 
 class ImproveConfig(_Strict):
@@ -68,6 +72,9 @@ class ModelConfig(_Strict):
     model: str
     api_key_env: str | None
     timeout_s: float
+    seed: int | None = None
+    context_tokens: int | None = None
+    thinking_control: Literal["none", "ollama"] = "none"
 
 
 class ModelsConfig(_Strict):

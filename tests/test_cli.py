@@ -4,6 +4,10 @@ from __future__ import annotations
 
 import io
 import json
+import os
+import runpy
+import subprocess
+import sys
 import zipfile
 from pathlib import Path
 
@@ -95,6 +99,27 @@ def _task(**kw: object) -> Task:
 def test_no_args_shows_help() -> None:
     result = runner.invoke(app, [])
     assert "Usage" in result.output
+
+
+def test_python_dash_m_runs_the_cli() -> None:
+    done = subprocess.run(
+        [sys.executable, "-m", "huntloop", "--help"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+        check=False,
+    )
+    assert done.returncode == 0
+    assert "validate-tasks" in done.stdout
+    assert "Usage: huntloop" in done.stdout
+
+
+def test_main_module_invokes_app(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sys, "argv", ["huntloop", "--help"])
+    with pytest.raises(SystemExit) as stopped:
+        runpy.run_module("huntloop", run_name="__main__")
+    assert stopped.value.code == 0
 
 
 def test_load_data_prints_report(env: Path) -> None:

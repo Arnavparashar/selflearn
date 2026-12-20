@@ -1,0 +1,94 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 115,
+ "dataset": "covenant_installutil",
+ "f1": 1.0,
+ "gold_columns": [
+  "host",
+  "COUNT(*)"
+ ],
+ "gold_row_status": [
+  "matched",
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "WORKSTATION5.theshire.local",
+   1
+  ],
+  [
+   "WORKSTATION6.theshire.local",
+   1
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 20610.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 6971,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_630372cbabe6",
+ "split": "learning",
+ "started_at": "2026-11-03T10:39:04.094+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT host, COUNT(*) as count FROM network_events WHERE dst_ip = '172.18.38.5' AND dst_port = 445 GROUP BY host;"
+   },
+   "completion_tokens": 58,
+   "index": 1,
+   "latency_ms": 10610.0,
+   "observation": "host | count\nWORKSTATION5.theshire.local | 1\nWORKSTATION6.theshire.local | 1\n(2 rows)",
+   "prompt_tokens": 3436,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT host, COUNT(*) as count FROM network_events WHERE dst_ip = '172.18.38.5' AND dst_port = 445 GROUP BY host;"
+   },
+   "completion_tokens": 57,
+   "index": 2,
+   "latency_ms": 10000.0,
+   "observation": "Submitted. Verdict: passed.\nhost | count\nWORKSTATION5.theshire.local | 1\nWORKSTATION6.theshire.local | 1\n(2 rows)",
+   "prompt_tokens": 3535,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "host",
+  "count"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "WORKSTATION5.theshire.local",
+   1
+  ],
+  [
+   "WORKSTATION6.theshire.local",
+   1
+  ]
+ ],
+ "submitted_sql": "SELECT host, COUNT(*) as count FROM network_events WHERE dst_ip = '172.18.38.5' AND dst_port = 445 GROUP BY host;",
+ "tactic": "TA0005",
+ "task_id": "def_evasion_003",
+ "tier": "medium",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 20.6
+}

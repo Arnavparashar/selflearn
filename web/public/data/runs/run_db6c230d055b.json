@@ -1,0 +1,230 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 901,
+ "dataset": "empire_schtasks_creation_standard_user",
+ "f1": 0.0,
+ "gold_columns": [
+  "key_path",
+  "value_name"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion",
+   "debug"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 184688.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "step_limit",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 58245,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_db6c230d055b",
+ "split": "regression",
+ "started_at": "2026-11-03T09:52:04.885+00:00",
+ "steps": 15,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 61,
+   "index": 1,
+   "latency_ms": 11860.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 3288,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 2,
+   "latency_ms": 11593.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 3373,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 3,
+   "latency_ms": 11688.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 3458,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 4,
+   "latency_ms": 11750.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 3543,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 5,
+   "latency_ms": 11984.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 3628,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 6,
+   "latency_ms": 12125.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 3713,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 7,
+   "latency_ms": 12141.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 3798,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 8,
+   "latency_ms": 12125.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 3883,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 9,
+   "latency_ms": 12312.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 3968,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 10,
+   "latency_ms": 12484.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 4053,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 11,
+   "latency_ms": 12688.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 4138,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 12,
+   "latency_ms": 12657.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 4223,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 13,
+   "latency_ms": 12813.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 4308,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 14,
+   "latency_ms": 13078.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 4393,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_name, registry_events.key_path, registry_events.value_name FROM process_events JOIN registry_events ON process_events.process_guid = registry_events.process_guid WHERE process_events.command_line LIKE '%/Create%';"
+   },
+   "completion_tokens": 60,
+   "index": 15,
+   "latency_ms": 13390.0,
+   "observation": "process_name | key_path | value_name\n(0 rows)",
+   "prompt_tokens": 4478,
+   "thought": "",
+   "tool": "run_sql"
+  }
+ ],
+ "submitted_columns": null,
+ "submitted_row_status": null,
+ "submitted_rows": null,
+ "submitted_sql": null,
+ "tactic": "TA0003",
+ "task_id": "persistence_005",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 185.2
+}

@@ -1,0 +1,140 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2b",
+ "completion_tokens": 200,
+ "dataset": "covenant_installutil",
+ "f1": 0.0,
+ "gold_columns": [
+  "source_image"
+ ],
+ "gold_row_status": [
+  "missing",
+  "missing",
+  "missing",
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\windows\\system32\\svchost.exe"
+  ],
+  [
+   "C:\\windows\\SYSTEM32\\cmd.exe"
+  ],
+  [
+   "C:\\windows\\system32\\csrss.exe"
+  ],
+  [
+   "C:\\windows\\system32\\conhost.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 41656.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 21703,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_1d24ea025f76",
+ "split": "regression",
+ "started_at": "2026-11-03T11:34:43.543+00:00",
+ "steps": 6,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_events WHERE process_name = 'InstallUtil.exe' AND granted_access = '0x1fffff';"
+   },
+   "completion_tokens": 46,
+   "index": 1,
+   "latency_ms": 8828.0,
+   "observation": "SQL error: no such column: source_image",
+   "prompt_tokens": 3427,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "table": "process_events"
+   },
+   "completion_tokens": 21,
+   "index": 2,
+   "latency_ms": 5250.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nsource TEXT\nuser TEXT\nprocess_guid TEXT\nprocess_name TEXT\nprocess_path TEXT\nprocess_id INTEGER\nparent_process_guid TEXT\nparent_process_name TEXT\nparent_process_path TEXT\nparent_process_id INTEGER\ncommand_line TEXT",
+   "prompt_tokens": 3494,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT process_path FROM process_events WHERE process_name = 'InstallUtil.exe' AND granted_access = '0x1fffff';"
+   },
+   "completion_tokens": 45,
+   "index": 3,
+   "latency_ms": 8391.0,
+   "observation": "SQL error: no such column: granted_access",
+   "prompt_tokens": 3582,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "table": "process_events"
+   },
+   "completion_tokens": 20,
+   "index": 4,
+   "latency_ms": 5172.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nsource TEXT\nuser TEXT\nprocess_guid TEXT\nprocess_name TEXT\nprocess_path TEXT\nprocess_id INTEGER\nparent_process_guid TEXT\nparent_process_name TEXT\nparent_process_path TEXT\nparent_process_id INTEGER\ncommand_line TEXT",
+   "prompt_tokens": 3649,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT process_path FROM process_events WHERE process_name = 'InstallUtil.exe';"
+   },
+   "completion_tokens": 34,
+   "index": 5,
+   "latency_ms": 6969.0,
+   "observation": "process_path\nC:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe\n(1 rows)",
+   "prompt_tokens": 3737,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT DISTINCT process_path FROM process_events WHERE process_name = 'InstallUtil.exe';"
+   },
+   "completion_tokens": 34,
+   "index": 6,
+   "latency_ms": 7046.0,
+   "observation": "Submitted. Verdict: wrong_result.\nprocess_path\nC:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe\n(1 rows)",
+   "prompt_tokens": 3814,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "process_path"
+ ],
+ "submitted_row_status": [
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT DISTINCT process_path FROM process_events WHERE process_name = 'InstallUtil.exe';",
+ "tactic": "TA0005",
+ "task_id": "def_evasion_002",
+ "tier": "medium",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 41.6
+}

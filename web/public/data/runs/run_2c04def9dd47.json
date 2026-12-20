@@ -1,0 +1,159 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 252,
+ "dataset": "covenant_installutil",
+ "f1": 0.4,
+ "gold_columns": [
+  "process_path",
+  "command_line"
+ ],
+ "gold_row_status": [
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\cmd.exe",
+   "\"cmd.exe\" /c C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 58687.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.25,
+ "prompt_tokens": 25406,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_2c04def9dd47",
+ "split": "regression",
+ "started_at": "2026-11-03T09:55:10.102+00:00",
+ "steps": 7,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT process_name, command_line FROM process_events WHERE file_path = 'C:\\ProgramData\\GruntHTTP.dll';"
+   },
+   "completion_tokens": 43,
+   "index": 1,
+   "latency_ms": 9797.0,
+   "observation": "SQL error: no such column: file_path",
+   "prompt_tokens": 3397,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "table": "process_events"
+   },
+   "completion_tokens": 21,
+   "index": 2,
+   "latency_ms": 6125.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nsource TEXT\nuser TEXT\nprocess_guid TEXT\nprocess_name TEXT\nprocess_id INTEGER\nparent_process_guid TEXT\nparent_process_name TEXT\nparent_process_id INTEGER\ncommand_line TEXT",
+   "prompt_tokens": 3461,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "query": "SELECT process_name, command_line FROM process_events WHERE process_name = 'GruntHTTP.dll';"
+   },
+   "completion_tokens": 37,
+   "index": 3,
+   "latency_ms": 8297.0,
+   "observation": "process_name | command_line\n(0 rows)",
+   "prompt_tokens": 3540,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_name, command_line FROM process_events WHERE process_name LIKE '%GruntHTTP.dll%';"
+   },
+   "completion_tokens": 38,
+   "index": 4,
+   "latency_ms": 8484.0,
+   "observation": "process_name | command_line\n(0 rows)",
+   "prompt_tokens": 3599,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_name, command_line FROM process_events WHERE process_name LIKE '%GruntHTTP%';"
+   },
+   "completion_tokens": 37,
+   "index": 5,
+   "latency_ms": 8359.0,
+   "observation": "process_name | command_line\n(0 rows)",
+   "prompt_tokens": 3659,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_name, command_line FROM process_events WHERE command_line LIKE '%GruntHTTP.dll%';"
+   },
+   "completion_tokens": 38,
+   "index": 6,
+   "latency_ms": 8578.0,
+   "observation": "process_name | command_line\nC:\\Windows\\System32\\cmd.exe | \"cmd.exe\" /c C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll\nC:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe | C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe  /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll\nC:\\Windows\\System32\\cmd.exe | \"cmd.exe\" /c C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll\nC:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe | C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe  /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll\n(4 rows)",
+   "prompt_tokens": 3718,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT process_name, command_line FROM process_events WHERE command_line LIKE '%GruntHTTP.dll%';"
+   },
+   "completion_tokens": 38,
+   "index": 7,
+   "latency_ms": 9047.0,
+   "observation": "Submitted. Verdict: wrong_result.\nprocess_name | command_line\nC:\\Windows\\System32\\cmd.exe | \"cmd.exe\" /c C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll\nC:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe | C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe  /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll\nC:\\Windows\\System32\\cmd.exe | \"cmd.exe\" /c C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll\nC:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe | C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe  /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll\n(4 rows)",
+   "prompt_tokens": 4032,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "process_name",
+  "command_line"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "extra",
+  "extra",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\System32\\cmd.exe",
+   "\"cmd.exe\" /c C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll"
+  ],
+  [
+   "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe",
+   "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe  /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll"
+  ],
+  [
+   "C:\\Windows\\System32\\cmd.exe",
+   "\"cmd.exe\" /c C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll"
+  ],
+  [
+   "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe",
+   "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe  /logfile= /LogToConsole=false /u c:\\ProgramData\\GruntHTTP.dll"
+  ]
+ ],
+ "submitted_sql": "SELECT process_name, command_line FROM process_events WHERE command_line LIKE '%GruntHTTP.dll%';",
+ "tactic": "TA0005",
+ "task_id": "def_evasion_005",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.4,
+  "passed": false,
+  "precision": 0.25,
+  "recall": 1.0
+ },
+ "wall_s": 58.9
+}

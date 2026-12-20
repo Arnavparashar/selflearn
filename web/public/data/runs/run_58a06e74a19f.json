@@ -1,0 +1,113 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 168,
+ "dataset": "empire_launcher_vbs",
+ "f1": 0.0,
+ "gold_columns": [
+  "process_path",
+  "parent_process_path"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\wscript.exe",
+   "C:\\Windows\\explorer.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 32641.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 14628,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_58a06e74a19f",
+ "split": "learning",
+ "started_at": "2026-11-03T10:43:54.405+00:00",
+ "steps": 4,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT parent_process_path, parent_process_id FROM process_events WHERE command_line LIKE '%-enc%';"
+   },
+   "completion_tokens": 39,
+   "index": 1,
+   "latency_ms": 7844.0,
+   "observation": "parent_process_path | parent_process_id\nC:\\Windows\\System32\\wscript.exe | 2440\nC:\\Windows\\System32\\wscript.exe | 2440\n(2 rows)",
+   "prompt_tokens": 3512,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, process_id FROM process_events WHERE process_id = 2440;"
+   },
+   "completion_tokens": 37,
+   "index": 2,
+   "latency_ms": 7406.0,
+   "observation": "process_path | process_id\nC:\\Windows\\System32\\wscript.exe | 2440\nC:\\Windows\\System32\\wscript.exe | 2440\n(2 rows)",
+   "prompt_tokens": 3608,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT parent_process_path, process_path FROM process_events WHERE process_id = 2440 AND parent_process_id IS NOT NULL;"
+   },
+   "completion_tokens": 45,
+   "index": 3,
+   "latency_ms": 8516.0,
+   "observation": "parent_process_path | process_path\nC:\\Windows\\explorer.exe | C:\\Windows\\System32\\wscript.exe\nC:\\Windows\\explorer.exe | C:\\Windows\\System32\\wscript.exe\n(2 rows)",
+   "prompt_tokens": 3701,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT parent_process_path AS parent_image_path, parent_process_path AS grandparent_image_path FROM process_events WHERE command_line LIKE '%-enc%';"
+   },
+   "completion_tokens": 47,
+   "index": 4,
+   "latency_ms": 8875.0,
+   "observation": "Submitted. Verdict: wrong_result.\nparent_image_path | grandparent_image_path\nC:\\Windows\\System32\\wscript.exe | C:\\Windows\\System32\\wscript.exe\nC:\\Windows\\System32\\wscript.exe | C:\\Windows\\System32\\wscript.exe\n(2 rows)",
+   "prompt_tokens": 3807,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "parent_image_path",
+  "grandparent_image_path"
+ ],
+ "submitted_row_status": [
+  "extra",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\System32\\wscript.exe",
+   "C:\\Windows\\System32\\wscript.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\wscript.exe",
+   "C:\\Windows\\System32\\wscript.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT parent_process_path AS parent_image_path, parent_process_path AS grandparent_image_path FROM process_events WHERE command_line LIKE '%-enc%';",
+ "tactic": "TA0002",
+ "task_id": "execution_006",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 32.7
+}

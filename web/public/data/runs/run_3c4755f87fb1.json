@@ -1,0 +1,236 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 1464,
+ "dataset": "covenant_installutil",
+ "f1": 0.0,
+ "gold_columns": [
+  "process_path",
+  "process_path",
+  "parent_process_path"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe",
+   "C:\\Windows\\System32\\cmd.exe",
+   "C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 292531.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 70734,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_3c4755f87fb1",
+ "split": "learning",
+ "started_at": "2026-11-03T10:47:31.392+00:00",
+ "steps": 15,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path, parent_process_path FROM process_events WHERE process_path IS NOT NULL AND parent_process_path IS NOT NULL AND grandparent_process_path IS NOT NULL;"
+   },
+   "completion_tokens": 55,
+   "index": 1,
+   "latency_ms": 10218.0,
+   "observation": "SQL error: no such column: grandparent_process_path",
+   "prompt_tokens": 3440,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path, parent_process_id FROM process_events WHERE process_path IS NOT NULL AND parent_process_path IS NOT NULL;"
+   },
+   "completion_tokens": 46,
+   "index": 2,
+   "latency_ms": 8437.0,
+   "observation": "process_path | parent_process_path | parent_process_id\nC:\\Windows\\System32\\svchost.exe | C:\\Windows\\System32\\services.exe | 688\nC:\\Windows\\System32\\cmd.exe | C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe | 5520\nC:\\Windows\\System32\\conhost.exe | C:\\Windows\\System32\\cmd.exe | 3776\nC:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe | C:\\Windows\\System32\\cmd.exe | 3776\nC:\\Windows\\System32\\cmd.exe | C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe | 5520\nC:\\Windows\\System32\\conhost.exe | C:\\Windows\\System32\\cmd.exe | 3776\nC:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe | C:\\Windows\\System32\\cmd.exe | 3776\n(7 rows)",
+   "prompt_tokens": 3518,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path, (SELECT parent_process_path FROM process_events WHERE process_events.process_id = process_events.parent_process_id) AS grandparent_process_path FROM process_events WHERE process_path IS NOT NULL AND parent_process_path IS NOT NULL;"
+   },
+   "completion_tokens": 68,
+   "index": 3,
+   "latency_ms": 12157.0,
+   "observation": "process_path | parent_process_path | grandparent_process_path\nC:\\Windows\\System32\\svchost.exe | C:\\Windows\\System32\\services.exe | NULL\nC:\\Windows\\System32\\cmd.exe | C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe | NULL\nC:\\Windows\\System32\\conhost.exe | C:\\Windows\\System32\\cmd.exe | NULL\nC:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe | C:\\Windows\\System32\\cmd.exe | NULL\nC:\\Windows\\System32\\cmd.exe | C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe | NULL\nC:\\Windows\\System32\\conhost.exe | C:\\Windows\\System32\\cmd.exe | NULL\nC:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe | C:\\Windows\\System32\\cmd.exe | NULL\n(7 rows)",
+   "prompt_tokens": 3812,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path, (SELECT parent_process_path FROM process_events WHERE process_events.process_id = (SELECT parent_process_id FROM process_events WHERE process_events.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events WHERE process_path IS NOT NULL AND parent_process_path IS NOT NULL;"
+   },
+   "completion_tokens": 82,
+   "index": 4,
+   "latency_ms": 14672.0,
+   "observation": "process_path | parent_process_path | grandparent_process_path\nC:\\Windows\\System32\\svchost.exe | C:\\Windows\\System32\\services.exe | NULL\nC:\\Windows\\System32\\cmd.exe | C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe | NULL\nC:\\Windows\\System32\\conhost.exe | C:\\Windows\\System32\\cmd.exe | NULL\nC:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe | C:\\Windows\\System32\\cmd.exe | NULL\nC:\\Windows\\System32\\cmd.exe | C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe | NULL\nC:\\Windows\\System32\\conhost.exe | C:\\Windows\\System32\\cmd.exe | NULL\nC:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe | C:\\Windows\\System32\\cmd.exe | NULL\n(7 rows)",
+   "prompt_tokens": 4102,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path, (SELECT parent_process_path FROM process_events WHERE process_events.process_id = (SELECT parent_process_id FROM process_events WHERE process_events.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events WHERE process_path IS NOT NULL AND parent_process_path IS NOT NULL AND process_id IN (SELECT src_ip FROM network_events WHERE dst_port = 80);"
+   },
+   "completion_tokens": 100,
+   "index": 5,
+   "latency_ms": 18469.0,
+   "observation": "process_path | parent_process_path | grandparent_process_path\n(0 rows)",
+   "prompt_tokens": 4406,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path, (SELECT parent_process_path FROM process_events WHERE process_events.process_id = (SELECT parent_process_id FROM process_events WHERE process_events.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events WHERE process_path IS NOT NULL AND parent_process_path IS NOT NULL AND process_id IN (SELECT source_process_id FROM network_events WHERE dst_port = 80);"
+   },
+   "completion_tokens": 101,
+   "index": 6,
+   "latency_ms": 18687.0,
+   "observation": "SQL error: no such column: source_process_id",
+   "prompt_tokens": 4534,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path, (SELECT parent_process_path FROM process_events WHERE process_events.process_id = (SELECT parent_process_id FROM process_events WHERE process_events.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events WHERE process_path IS NOT NULL AND parent_process_path IS NOT NULL AND process_id IN (SELECT process_id FROM network_events WHERE dst_port = 80);"
+   },
+   "completion_tokens": 100,
+   "index": 7,
+   "latency_ms": 18797.0,
+   "observation": "process_path | parent_process_path | grandparent_process_path\n(0 rows)",
+   "prompt_tokens": 4658,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_path, process_events.parent_process_path, (SELECT parent_process_path FROM process_events AS p WHERE p.process_id = (SELECT parent_process_id FROM process_events AS pp WHERE pp.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events JOIN network_events ON process_events.process_id = network_events.src_ip WHERE network_events.dst_port = 80 AND process_events.process_path IS NOT NULL AND process_events.parent_process_path IS NOT NULL;"
+   },
+   "completion_tokens": 114,
+   "index": 8,
+   "latency_ms": 22453.0,
+   "observation": "process_path | parent_process_path | grandparent_process_path\n(0 rows)",
+   "prompt_tokens": 4786,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_path, process_events.parent_process_path, (SELECT parent_process_path FROM process_events AS p WHERE p.process_id = (SELECT parent_process_id FROM process_events AS pp WHERE pp.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events JOIN network_events ON process_events.process_id = network_events.src_ip WHERE network_events.dst_port = 80 AND process_events.process_path IS NOT NULL AND process_events.parent_process_path IS NOT NULL;"
+   },
+   "completion_tokens": 114,
+   "index": 9,
+   "latency_ms": 22859.0,
+   "observation": "process_path | parent_process_path | grandparent_process_path\n(0 rows)",
+   "prompt_tokens": 4928,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_path, process_events.parent_process_path, (SELECT parent_process_path FROM process_events AS p WHERE p.process_id = (SELECT parent_process_id FROM process_events AS pp WHERE pp.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events JOIN network_events ON process_events.process_id = network_events.src_ip WHERE network_events.dst_port = 80 AND process_events.process_path IS NOT NULL AND process_events.parent_process_path IS NOT NULL;"
+   },
+   "completion_tokens": 114,
+   "index": 10,
+   "latency_ms": 23204.0,
+   "observation": "process_path | parent_process_path | grandparent_process_path\n(0 rows)",
+   "prompt_tokens": 5070,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_path, process_events.parent_process_path, (SELECT parent_process_path FROM process_events AS p WHERE p.process_id = (SELECT parent_process_id FROM process_events AS pp WHERE pp.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events JOIN network_events ON process_events.process_id = network_events.src_ip WHERE network_events.dst_port = 80 AND process_events.process_path IS NOT NULL AND process_events.parent_process_path IS NOT NULL;"
+   },
+   "completion_tokens": 114,
+   "index": 11,
+   "latency_ms": 23609.0,
+   "observation": "process_path | parent_process_path | grandparent_process_path\n(0 rows)",
+   "prompt_tokens": 5212,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_path, process_events.parent_process_path, (SELECT parent_process_path FROM process_events AS p WHERE p.process_id = (SELECT parent_process_id FROM process_events AS pp WHERE pp.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events JOIN network_events ON process_events.process_id = network_events.src_ip WHERE network_events.dst_port = 80 AND process_events.process_path IS NOT NULL AND process_events.parent_process_path IS NOT NULL;"
+   },
+   "completion_tokens": 114,
+   "index": 12,
+   "latency_ms": 24141.0,
+   "observation": "process_path | parent_process_path | grandparent_process_path\n(0 rows)",
+   "prompt_tokens": 5354,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_path, process_events.parent_process_path, (SELECT parent_process_path FROM process_events AS p WHERE p.process_id = (SELECT parent_process_id FROM process_events AS pp WHERE pp.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events JOIN network_events ON process_events.process_id = network_events.src_ip WHERE network_events.dst_port = 80 AND process_events.process_path IS NOT NULL AND process_events.parent_process_path IS NOT NULL;"
+   },
+   "completion_tokens": 114,
+   "index": 13,
+   "latency_ms": 24406.0,
+   "observation": "process_path | parent_process_path | grandparent_process_path\n(0 rows)",
+   "prompt_tokens": 5496,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_events.process_path, process_events.parent_process_path, (SELECT parent_process_path FROM process_events AS p WHERE p.process_id = (SELECT parent_process_id FROM process_events AS pp WHERE pp.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events JOIN network_events ON process_events.process_id = network_events.src_ip WHERE network_events.dst_port = 80 AND process_events.process_path IS NOT NULL AND process_events.parent_process_path IS NOT NULL;"
+   },
+   "completion_tokens": 114,
+   "index": 14,
+   "latency_ms": 25063.0,
+   "observation": "process_path | parent_process_path | grandparent_process_path\n(0 rows)",
+   "prompt_tokens": 5638,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT process_events.process_path, process_events.parent_process_path, (SELECT parent_process_path FROM process_events AS p WHERE p.process_id = (SELECT parent_process_id FROM process_events AS pp WHERE pp.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events JOIN network_events ON process_events.process_id = network_events.src_ip WHERE network_events.dst_port = 80 AND process_events.process_path IS NOT NULL AND process_events.parent_process_path IS NOT NULL;"
+   },
+   "completion_tokens": 114,
+   "index": 15,
+   "latency_ms": 25359.0,
+   "observation": "Submitted. Verdict: wrong_result.\nprocess_path | parent_process_path | grandparent_process_path\n(0 rows)",
+   "prompt_tokens": 5780,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "process_path",
+  "parent_process_path",
+  "grandparent_process_path"
+ ],
+ "submitted_row_status": [],
+ "submitted_rows": [],
+ "submitted_sql": "SELECT process_events.process_path, process_events.parent_process_path, (SELECT parent_process_path FROM process_events AS p WHERE p.process_id = (SELECT parent_process_id FROM process_events AS pp WHERE pp.process_path = process_events.parent_process_path)) AS grandparent_process_path FROM process_events JOIN network_events ON process_events.process_id = network_events.src_ip WHERE network_events.dst_port = 80 AND process_events.process_path IS NOT NULL AND process_events.parent_process_path IS NOT NULL;",
+ "tactic": "TA0005",
+ "task_id": "def_evasion_006",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 292.6
+}

@@ -1,0 +1,89 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 139,
+ "dataset": "empire_shell_net_local_users",
+ "f1": 0.0,
+ "gold_columns": [
+  "process_path",
+  "process_path"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\net.exe",
+   "C:\\Windows\\System32\\net1.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 28125.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 7221,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_025ccffcd55f",
+ "split": "test",
+ "started_at": "2026-11-03T09:59:17.389+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT process_events.process_name AS powershell_image, process_events.parent_process_name AS launched_process_image FROM process_events WHERE process_events.parent_process_name = 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';"
+   },
+   "completion_tokens": 70,
+   "index": 1,
+   "latency_ms": 14125.0,
+   "observation": "powershell_image | launched_process_image\nC:\\Windows\\System32\\net.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nC:\\Windows\\System32\\net.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n(2 rows)",
+   "prompt_tokens": 3535,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT process_events.process_name AS powershell_image, process_events.parent_process_name AS launched_process_image FROM process_events WHERE process_events.parent_process_name = 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';"
+   },
+   "completion_tokens": 69,
+   "index": 2,
+   "latency_ms": 14000.0,
+   "observation": "Submitted. Verdict: wrong_result.\npowershell_image | launched_process_image\nC:\\Windows\\System32\\net.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nC:\\Windows\\System32\\net.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n(2 rows)",
+   "prompt_tokens": 3686,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "powershell_image",
+  "launched_process_image"
+ ],
+ "submitted_row_status": [
+  "extra",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\System32\\net.exe",
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\net.exe",
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT process_events.process_name AS powershell_image, process_events.parent_process_name AS launched_process_image FROM process_events WHERE process_events.parent_process_name = 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';",
+ "tactic": "TA0007",
+ "task_id": "discovery_002",
+ "tier": "medium",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 28.2
+}

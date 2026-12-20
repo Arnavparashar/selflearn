@@ -1,0 +1,129 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2b",
+ "completion_tokens": 172,
+ "dataset": "psh_lsass_memory_dump_comsvcs",
+ "f1": 0.0,
+ "gold_columns": [
+  "access_mask",
+  "accesses"
+ ],
+ "gold_row_status": [
+  "missing",
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "0x1410",
+   1
+  ],
+  [
+   "0x1fffff",
+   1
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 39484.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 15939,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_323eff3c5892",
+ "split": "regression",
+ "started_at": "2026-11-03T11:31:45.893+00:00",
+ "steps": 5,
+ "steps_detail": [
+  {
+   "args": {},
+   "completion_tokens": 16,
+   "index": 1,
+   "latency_ms": 5531.0,
+   "observation": "file_events, logon_events, network_events, process_access_events, process_events, raw_events, registry_events",
+   "prompt_tokens": 2753,
+   "thought": "",
+   "tool": "list_tables"
+  },
+  {
+   "args": {
+    "table": "process_access_events"
+   },
+   "completion_tokens": 22,
+   "index": 2,
+   "latency_ms": 5672.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nsource_process_guid TEXT\nsource_process_id INTEGER\nsource_image TEXT\ntarget_process_guid TEXT\ntarget_process_id INTEGER\ntarget_image TEXT\ngranted_access TEXT\ncall_trace TEXT",
+   "prompt_tokens": 2804,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "n": 5,
+    "table": "process_access_events"
+   },
+   "completion_tokens": 27,
+   "index": 3,
+   "latency_ms": 6578.0,
+   "observation": "event_id | ts | host | source_process_guid | source_process_id | source_image | target_process_guid | target_process_id | target_image | granted_access | call_trace\n2 | 2020-10-18 23:49:40.854 | WORKSTATION5 | {39e4a257-f132-5f8b-1200-000000000700} | 404 | C:\\windows\\system32\\svchost.exe | {39e4a257-f137-5f8b-4c00-000000000700} | 3172 | C:\\windows\\System32\\svchost.exe | 0x1000 | C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+6af15|c:\\windows\\system32\\lsm.dll+106fe|C:\\windows\\System32\\RPCRT4.dll+76a63|C:\\windows\\System32\\RPCRT4.dll+da036|C:\\windows\\Syst...\n3 | 2020-10-18 23:49:40.854 | WORKSTATION5 | {39e4a257-f132-5f8b-1200-000000000700} | 404 | C:\\windows\\system32\\svchost.exe | {39e4a257-f137-5f8b-4c00-000000000700} | 3172 | C:\\windows\\System32\\svchost.exe | 0x1000 | C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+6af15|c:\\windows\\system32\\lsm.dll+108a0|C:\\windows\\System32\\RPCRT4.dll+76a63|C:\\windows\\System32\\RPCRT4.dll+da036|C:\\windows\\Syst...\n4 | 2020-10-18 23:49:40.854 | WORKSTATION5 | {39e4a257-f132-5f8b-1200-000000000700} | 404 | C:\\windows\\system32\\svchost.exe | {39e4a257-f137-5f8b-4c00-000000000700} | 3172 | C:\\windows\\System32\\svchost.exe | 0x1000 | C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+6af15|c:\\windows\\system32\\lsm.dll+10225|C:\\windows\\System32\\RPCRT4.dll+76a63|C:\\windows\\System32\\RPCRT4.dll+da036|C:\\windows\\Syst...\n(3 of 5 rows shown; output cut at 1500 characters)",
+   "prompt_tokens": 2884,
+   "thought": "",
+   "tool": "sample_rows"
+  },
+  {
+   "args": {
+    "query": "SELECT granted_access, COUNT(*) as count FROM process_access_events WHERE target_image = 'C:\\windows\\System32\\svchost.exe' GROUP BY granted_access;"
+   },
+   "completion_tokens": 54,
+   "index": 4,
+   "latency_ms": 11141.0,
+   "observation": "granted_access | count\n0x1000 | 14\n0x40 | 2\n(2 rows)",
+   "prompt_tokens": 3702,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT granted_access, COUNT(*) as count FROM process_access_events WHERE target_image = 'C:\\windows\\System32\\svchost.exe' GROUP BY granted_access;"
+   },
+   "completion_tokens": 53,
+   "index": 5,
+   "latency_ms": 10562.0,
+   "observation": "Submitted. Verdict: wrong_result.\ngranted_access | count\n0x1000 | 14\n0x40 | 2\n(2 rows)",
+   "prompt_tokens": 3796,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "granted_access",
+  "count"
+ ],
+ "submitted_row_status": [
+  "extra",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "0x1000",
+   14
+  ],
+  [
+   "0x40",
+   2
+  ]
+ ],
+ "submitted_sql": "SELECT granted_access, COUNT(*) as count FROM process_access_events WHERE target_image = 'C:\\windows\\System32\\svchost.exe' GROUP BY granted_access;",
+ "tactic": "TA0006",
+ "task_id": "cred_access_004",
+ "tier": "medium",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 39.5
+}

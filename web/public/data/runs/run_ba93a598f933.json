@@ -1,0 +1,131 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 169,
+ "dataset": "empire_shell_net_local_users",
+ "f1": 0.0,
+ "gold_columns": [
+  "json_extract(r.raw_json, '$.PipeName')"
+ ],
+ "gold_row_status": [
+  "missing",
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "\\wkssvc"
+  ],
+  [
+   "\\lsass"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 40905.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 24202,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_ba93a598f933",
+ "split": "test",
+ "started_at": "2026-11-03T11:08:58.502+00:00",
+ "steps": 6,
+ "steps_detail": [
+  {
+   "args": {},
+   "completion_tokens": 16,
+   "index": 1,
+   "latency_ms": 4734.0,
+   "observation": "file_events, logon_events, network_events, process_access_events, process_events, raw_events, registry_events",
+   "prompt_tokens": 3572,
+   "thought": "",
+   "tool": "list_tables"
+  },
+  {
+   "args": {
+    "table": "process_events"
+   },
+   "completion_tokens": 21,
+   "index": 2,
+   "latency_ms": 5453.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nsource TEXT\nuser TEXT\nprocess_guid TEXT\nprocess_name TEXT\nprocess_path TEXT\nprocess_id INTEGER\nparent_process_guid TEXT\nparent_process_name TEXT\nparent_process_path TEXT\nparent_process_id INTEGER\ncommand_line TEXT",
+   "prompt_tokens": 3623,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "n": 10,
+    "table": "process_events"
+   },
+   "completion_tokens": 28,
+   "index": 3,
+   "latency_ms": 6625.0,
+   "observation": "event_id | ts | host | source | user | process_guid | process_name | process_path | process_id | parent_process_guid | parent_process_name | parent_process_path | parent_process_id | command_line\n155 | 2020-09-21 23:26:20.000 | WORKSTATION5.theshire.local | security | THESHIRE\\pgustavo | NULL | net.exe | C:\\Windows\\System32\\net.exe | 5416 | NULL | powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | 7456 | \"C:\\windows\\system32\\net.exe\" user\n156 | 2020-09-21 23:26:20.000 | WORKSTATION5.theshire.local | security | THESHIRE\\pgustavo | NULL | net1.exe | C:\\Windows\\System32\\net1.exe | 7924 | NULL | net.exe | C:\\Windows\\System32\\net.exe | 5416 | C:\\windows\\system32\\net1 user\n194 | 2020-09-21 23:26:20.869 | WORKSTATION5.theshire.local | sysmon | THESHIRE\\pgustavo | {b34bc01c-369c-5f69-7901-000000000900} | net.exe | C:\\Windows\\System32\\net.exe | NULL | {b34bc01c-2f95-5f69-5f01-000000000900} | powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | 7456 | \"C:\\windows\\system32\\net.exe\" user\n217 | 2020-09-21 23:26:20.885 | WORKSTATION5.theshire.local | sysmon | THESHIRE\\pgustavo | {b34bc01c-369c-5f69-7a01-000000000900} | net1.exe | C:\\Windows\\System32\\net1.exe | NULL | {b34bc01c-369c-5f69-7901-000000000900} | net.exe | C:\\Windows\\System32\\net.exe | 5416 | C:\\windows\\system32\\net1 user\n(4 of 10 rows shown; output cut at 1500 characters)",
+   "prompt_tokens": 3711,
+   "thought": "",
+   "tool": "sample_rows"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT process_name FROM process_events WHERE parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 35,
+   "index": 4,
+   "latency_ms": 8594.0,
+   "observation": "process_name\nnet1.exe\n(1 rows)",
+   "prompt_tokens": 4375,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT process_name FROM process_events WHERE parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 34,
+   "index": 5,
+   "latency_ms": 7562.0,
+   "observation": "process_name\nnet1.exe\n(1 rows)",
+   "prompt_tokens": 4432,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT DISTINCT process_name FROM process_events WHERE parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 35,
+   "index": 6,
+   "latency_ms": 7937.0,
+   "observation": "Submitted. Verdict: wrong_result.\nprocess_name\nnet1.exe\n(1 rows)",
+   "prompt_tokens": 4489,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "process_name"
+ ],
+ "submitted_row_status": [
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "net1.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT DISTINCT process_name FROM process_events WHERE parent_process_name = 'net.exe';",
+ "tactic": "TA0007",
+ "task_id": "discovery_005",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 40.9
+}

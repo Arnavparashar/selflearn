@@ -1,0 +1,80 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 79,
+ "dataset": "empire_launcher_vbs",
+ "f1": 1.0,
+ "gold_columns": [
+  "file_path"
+ ],
+ "gold_row_status": [
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Users\\pgustavo\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\launcher.lnk"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 17000.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 6984,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_dd1e1dd4be3a",
+ "split": "regression",
+ "started_at": "2026-11-03T09:47:59.262+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.lnk' AND action = 'create';"
+   },
+   "completion_tokens": 40,
+   "index": 1,
+   "latency_ms": 8672.0,
+   "observation": "file_path\nC:\\Users\\pgustavo\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\launcher.lnk\n(1 rows)",
+   "prompt_tokens": 3452,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT file_path FROM file_events WHERE file_path LIKE '%.lnk' AND action = 'create';"
+   },
+   "completion_tokens": 39,
+   "index": 2,
+   "latency_ms": 8328.0,
+   "observation": "Submitted. Verdict: passed.\nfile_path\nC:\\Users\\pgustavo\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\launcher.lnk\n(1 rows)",
+   "prompt_tokens": 3532,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "file_path"
+ ],
+ "submitted_row_status": [
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Users\\pgustavo\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\launcher.lnk"
+  ]
+ ],
+ "submitted_sql": "SELECT file_path FROM file_events WHERE file_path LIKE '%.lnk' AND action = 'create';",
+ "tactic": "TA0002",
+ "task_id": "execution_002",
+ "tier": "easy",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 17.1
+}

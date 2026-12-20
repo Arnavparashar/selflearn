@@ -1,11 +1,48 @@
 {
   "learning": [
     "cred_access_001",
-    "cred_access_002",
+    "execution_001",
+    "persistence_002",
+    "def_evasion_001",
+    "lateral_movement_001",
+    "lateral_movement_002",
     "cred_access_003",
-    "cred_access_004",
-    "cred_access_005"
+    "execution_003",
+    "execution_004",
+    "persistence_003",
+    "persistence_004",
+    "def_evasion_003",
+    "def_evasion_004",
+    "lateral_movement_004",
+    "lateral_movement_005",
+    "cred_access_005",
+    "execution_006",
+    "persistence_006",
+    "def_evasion_006",
+    "lateral_movement_006"
   ],
-  "regression": [],
-  "test": []
+  "regression": [
+    "cred_access_002",
+    "execution_002",
+    "persistence_001",
+    "cred_access_004",
+    "execution_005",
+    "def_evasion_002",
+    "lateral_movement_003",
+    "persistence_005",
+    "def_evasion_005"
+  ],
+  "test": [
+    "priv_esc_001",
+    "priv_esc_002",
+    "priv_esc_003",
+    "priv_esc_004",
+    "priv_esc_005",
+    "priv_esc_006",
+    "discovery_001",
+    "discovery_002",
+    "discovery_003",
+    "discovery_004",
+    "discovery_005"
+  ]
 }

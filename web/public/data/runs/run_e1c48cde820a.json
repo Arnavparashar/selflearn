@@ -1,0 +1,80 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 112,
+ "dataset": "psh_lsass_memory_dump_comsvcs",
+ "f1": 1.0,
+ "gold_columns": [
+  "file_path"
+ ],
+ "gold_row_status": [
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 21469.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 5514,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_e1c48cde820a",
+ "split": "learning",
+ "started_at": "2026-11-03T09:31:52.983+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND process_id IN (SELECT process_id FROM process_events WHERE command_line LIKE '%comsvcs.dll%');"
+   },
+   "completion_tokens": 56,
+   "index": 1,
+   "latency_ms": 10969.0,
+   "observation": "file_path\nC:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp\n(1 rows)",
+   "prompt_tokens": 2710,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND process_id IN (SELECT process_id FROM process_events WHERE command_line LIKE '%comsvcs.dll%');"
+   },
+   "completion_tokens": 56,
+   "index": 2,
+   "latency_ms": 10500.0,
+   "observation": "Submitted. Verdict: passed.\nfile_path\nC:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp\n(1 rows)",
+   "prompt_tokens": 2804,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "file_path"
+ ],
+ "submitted_row_status": [
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp"
+  ]
+ ],
+ "submitted_sql": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND process_id IN (SELECT process_id FROM process_events WHERE command_line LIKE '%comsvcs.dll%');",
+ "tactic": "TA0006",
+ "task_id": "cred_access_003",
+ "tier": "medium",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 21.5
+}

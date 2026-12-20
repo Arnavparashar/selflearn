@@ -1,0 +1,104 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 93,
+ "dataset": "covenant_installutil",
+ "f1": 1.0,
+ "gold_columns": [
+  "source_image"
+ ],
+ "gold_row_status": [
+  "matched",
+  "matched",
+  "matched",
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "C:\\windows\\system32\\svchost.exe"
+  ],
+  [
+   "C:\\windows\\SYSTEM32\\cmd.exe"
+  ],
+  [
+   "C:\\windows\\system32\\csrss.exe"
+  ],
+  [
+   "C:\\windows\\system32\\conhost.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 19281.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 6884,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_3c142220d1c4",
+ "split": "regression",
+ "started_at": "2026-11-03T09:51:25.754+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND target_image LIKE '%InstallUtil.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 1,
+   "latency_ms": 9968.0,
+   "observation": "source_image\nC:\\windows\\system32\\svchost.exe\nC:\\windows\\SYSTEM32\\cmd.exe\nC:\\windows\\system32\\csrss.exe\nC:\\windows\\system32\\conhost.exe\n(4 rows)",
+   "prompt_tokens": 3387,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND target_image LIKE '%InstallUtil.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 2,
+   "latency_ms": 9313.0,
+   "observation": "Submitted. Verdict: passed.\nsource_image\nC:\\windows\\system32\\svchost.exe\nC:\\windows\\SYSTEM32\\cmd.exe\nC:\\windows\\system32\\csrss.exe\nC:\\windows\\system32\\conhost.exe\n(4 rows)",
+   "prompt_tokens": 3497,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "source_image"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "matched",
+  "matched",
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\windows\\system32\\svchost.exe"
+  ],
+  [
+   "C:\\windows\\SYSTEM32\\cmd.exe"
+  ],
+  [
+   "C:\\windows\\system32\\csrss.exe"
+  ],
+  [
+   "C:\\windows\\system32\\conhost.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND target_image LIKE '%InstallUtil.exe';",
+ "tactic": "TA0005",
+ "task_id": "def_evasion_002",
+ "tier": "medium",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 19.3
+}

@@ -1,0 +1,132 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 198,
+ "dataset": "empire_shell_net_local_users",
+ "f1": 0.0,
+ "gold_columns": [
+  "json_extract(r.raw_json, '$.PipeName')"
+ ],
+ "gold_row_status": [
+  "missing",
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "\\wkssvc"
+  ],
+  [
+   "\\lsass"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 49829.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 22258,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_8be2832131a7",
+ "split": "test",
+ "started_at": "2026-11-03T10:00:31.703+00:00",
+ "steps": 6,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT DISTINCT target_pipe FROM process_access_events WHERE source_image LIKE '%net.exe%' AND action = 'named pipe connect';"
+   },
+   "completion_tokens": 43,
+   "index": 1,
+   "latency_ms": 9750.0,
+   "observation": "SQL error: no such column: target_pipe",
+   "prompt_tokens": 3534,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "table": "process_access_events"
+   },
+   "completion_tokens": 22,
+   "index": 2,
+   "latency_ms": 6453.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nsource_process_guid TEXT\nsource_process_id INTEGER\nsource_image TEXT\ntarget_process_guid TEXT\ntarget_process_id INTEGER\ntarget_image TEXT\ngranted_access TEXT\ncall_trace TEXT",
+   "prompt_tokens": 3598,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT target_image FROM process_access_events WHERE source_image LIKE '%net.exe%' AND action = 'named pipe connect';"
+   },
+   "completion_tokens": 42,
+   "index": 3,
+   "latency_ms": 9750.0,
+   "observation": "SQL error: no such column: action",
+   "prompt_tokens": 3678,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "table": "process_access_events"
+   },
+   "completion_tokens": 21,
+   "index": 4,
+   "latency_ms": 6641.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nsource_process_guid TEXT\nsource_process_id INTEGER\nsource_image TEXT\ntarget_process_guid TEXT\ntarget_process_id INTEGER\ntarget_image TEXT\ngranted_access TEXT\ncall_trace TEXT",
+   "prompt_tokens": 3741,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT target_image FROM process_access_events WHERE source_image LIKE '%net.exe%';"
+   },
+   "completion_tokens": 35,
+   "index": 5,
+   "latency_ms": 8485.0,
+   "observation": "target_image\nC:\\windows\\system32\\net1.exe\n(1 rows)",
+   "prompt_tokens": 3821,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT DISTINCT target_image FROM process_access_events WHERE source_image LIKE '%net.exe%';"
+   },
+   "completion_tokens": 35,
+   "index": 6,
+   "latency_ms": 8750.0,
+   "observation": "Submitted. Verdict: wrong_result.\ntarget_image\nC:\\windows\\system32\\net1.exe\n(1 rows)",
+   "prompt_tokens": 3886,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "target_image"
+ ],
+ "submitted_row_status": [
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\windows\\system32\\net1.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT DISTINCT target_image FROM process_access_events WHERE source_image LIKE '%net.exe%';",
+ "tactic": "TA0007",
+ "task_id": "discovery_005",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 50.1
+}

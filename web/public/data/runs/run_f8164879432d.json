@@ -1,0 +1,113 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2b",
+ "completion_tokens": 135,
+ "dataset": "empire_uac_shellapi_fodhelper",
+ "f1": 0.6666666666666666,
+ "gold_columns": [
+  "process_path",
+  "command_line"
+ ],
+ "gold_row_status": [
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoP -NonI -W Hidden -c $x=$((gp HKCU:Software\\Microsoft\\Windows Update).Update); powershell -NoP -NonI -W Hidden -enc $x"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 30656.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.5,
+ "prompt_tokens": 14857,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_f8164879432d",
+ "split": "test",
+ "started_at": "2026-11-03T11:40:38.864+00:00",
+ "steps": 4,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT process_path, command_line FROM process_events WHERE source_image = 'fodhelper.exe';"
+   },
+   "completion_tokens": 38,
+   "index": 1,
+   "latency_ms": 8157.0,
+   "observation": "SQL error: no such column: source_image",
+   "prompt_tokens": 3570,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "table": "process_events"
+   },
+   "completion_tokens": 21,
+   "index": 2,
+   "latency_ms": 6218.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nsource TEXT\nuser TEXT\nprocess_guid TEXT\nprocess_name TEXT\nprocess_path TEXT\nprocess_id INTEGER\nparent_process_guid TEXT\nparent_process_name TEXT\nparent_process_path TEXT\nparent_process_id INTEGER\ncommand_line TEXT",
+   "prompt_tokens": 3629,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, command_line FROM process_events WHERE parent_process_name = 'fodhelper.exe';"
+   },
+   "completion_tokens": 38,
+   "index": 3,
+   "latency_ms": 7969.0,
+   "observation": "process_path | command_line\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoP -NonI -W Hidden -c $x=$((gp HKCU:Software\\Microsoft\\Windows Update).Update); powershell -NoP -NonI -W Hidden -enc $x\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoP -NonI -W Hidden -c $x=$((gp HKCU:Software\\Microsoft\\Windows Update).Update); powershell -NoP -NonI -W Hidden -enc $x\n(2 rows)",
+   "prompt_tokens": 3717,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT process_path, command_line FROM process_events WHERE parent_process_name = 'fodhelper.exe';"
+   },
+   "completion_tokens": 38,
+   "index": 4,
+   "latency_ms": 8312.0,
+   "observation": "Submitted. Verdict: wrong_result.\nprocess_path | command_line\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoP -NonI -W Hidden -c $x=$((gp HKCU:Software\\Microsoft\\Windows Update).Update); powershell -NoP -NonI -W Hidden -enc $x\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoP -NonI -W Hidden -c $x=$((gp HKCU:Software\\Microsoft\\Windows Update).Update); powershell -NoP -NonI -W Hidden -enc $x\n(2 rows)",
+   "prompt_tokens": 3941,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "process_path",
+  "command_line"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoP -NonI -W Hidden -c $x=$((gp HKCU:Software\\Microsoft\\Windows Update).Update); powershell -NoP -NonI -W Hidden -enc $x"
+  ],
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoP -NonI -W Hidden -c $x=$((gp HKCU:Software\\Microsoft\\Windows Update).Update); powershell -NoP -NonI -W Hidden -enc $x"
+  ]
+ ],
+ "submitted_sql": "SELECT process_path, command_line FROM process_events WHERE parent_process_name = 'fodhelper.exe';",
+ "tactic": "TA0004",
+ "task_id": "priv_esc_003",
+ "tier": "medium",
+ "verification": {
+  "f1": 0.6666666666666666,
+  "passed": false,
+  "precision": 0.5,
+  "recall": 1.0
+ },
+ "wall_s": 30.7
+}

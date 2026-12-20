@@ -1,0 +1,230 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2b",
+ "completion_tokens": 691,
+ "dataset": "empire_shell_net_local_users",
+ "f1": 0.0,
+ "gold_columns": [
+  "process_path",
+  "process_path"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\net.exe",
+   "C:\\Windows\\System32\\net1.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 144998.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "step_limit",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 60840,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_fd822af657c9",
+ "split": "test",
+ "started_at": "2026-11-03T11:42:38.342+00:00",
+ "steps": 15,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 1,
+   "latency_ms": 9515.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3573,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 2,
+   "latency_ms": 9438.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3642,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 3,
+   "latency_ms": 9390.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3711,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 4,
+   "latency_ms": 9219.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3780,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 5,
+   "latency_ms": 9328.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3849,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 6,
+   "latency_ms": 9453.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3918,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 7,
+   "latency_ms": 9656.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3987,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 8,
+   "latency_ms": 9531.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 4056,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 9,
+   "latency_ms": 9781.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 4125,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 10,
+   "latency_ms": 9844.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 4194,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 11,
+   "latency_ms": 9765.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 4263,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 12,
+   "latency_ms": 9875.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 4332,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 13,
+   "latency_ms": 10094.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 4401,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 14,
+   "latency_ms": 10015.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 4470,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'powershell.exe' AND parent_process_name = 'net.exe';"
+   },
+   "completion_tokens": 46,
+   "index": 15,
+   "latency_ms": 10094.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 4539,
+   "thought": "",
+   "tool": "run_sql"
+  }
+ ],
+ "submitted_columns": null,
+ "submitted_row_status": null,
+ "submitted_rows": null,
+ "submitted_sql": null,
+ "tactic": "TA0007",
+ "task_id": "discovery_002",
+ "tier": "medium",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 145.1
+}

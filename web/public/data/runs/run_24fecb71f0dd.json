@@ -1,0 +1,80 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2b",
+ "completion_tokens": 89,
+ "dataset": "covenant_installutil",
+ "f1": 1.0,
+ "gold_columns": [
+  "file_path"
+ ],
+ "gold_row_status": [
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "C:\\ProgramData\\GruntHTTP.dll"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 17078.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 6915,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_24fecb71f0dd",
+ "split": "learning",
+ "started_at": "2026-11-03T11:10:26.251+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dll' AND file_path LIKE 'C:\\ProgramData\\%';"
+   },
+   "completion_tokens": 45,
+   "index": 1,
+   "latency_ms": 8703.0,
+   "observation": "file_path\nC:\\ProgramData\\GruntHTTP.dll\n(1 rows)",
+   "prompt_tokens": 3421,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dll' AND file_path LIKE 'C:\\ProgramData\\%';"
+   },
+   "completion_tokens": 44,
+   "index": 2,
+   "latency_ms": 8375.0,
+   "observation": "Submitted. Verdict: passed.\nfile_path\nC:\\ProgramData\\GruntHTTP.dll\n(1 rows)",
+   "prompt_tokens": 3494,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "file_path"
+ ],
+ "submitted_row_status": [
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\ProgramData\\GruntHTTP.dll"
+  ]
+ ],
+ "submitted_sql": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dll' AND file_path LIKE 'C:\\ProgramData\\%';",
+ "tactic": "TA0005",
+ "task_id": "def_evasion_001",
+ "tier": "easy",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 17.1
+}

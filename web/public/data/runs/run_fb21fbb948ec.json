@@ -1,0 +1,230 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2b",
+ "completion_tokens": 660,
+ "dataset": "psh_lsass_memory_dump_comsvcs",
+ "f1": 0.0,
+ "gold_columns": [
+  "source_image",
+  "parent_process_path"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\rundll32.exe",
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 124297.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "step_limit",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 48575,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_fb21fbb948ec",
+ "split": "learning",
+ "started_at": "2026-11-03T11:18:02.867+00:00",
+ "steps": 15,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE target_image = 'lsass.exe';"
+   },
+   "completion_tokens": 38,
+   "index": 1,
+   "latency_ms": 7438.0,
+   "observation": "SQL error: no such column: target_image",
+   "prompt_tokens": 2751,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "table": "process_events"
+   },
+   "completion_tokens": 21,
+   "index": 2,
+   "latency_ms": 5282.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nsource TEXT\nuser TEXT\nprocess_guid TEXT\nprocess_name TEXT\nprocess_path TEXT\nprocess_id INTEGER\nparent_process_guid TEXT\nparent_process_name TEXT\nparent_process_path TEXT\nparent_process_id INTEGER\ncommand_line TEXT",
+   "prompt_tokens": 2810,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'lsass.exe';"
+   },
+   "completion_tokens": 37,
+   "index": 3,
+   "latency_ms": 7093.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 2898,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'lsass.exe' OR parent_process_name = 'lsass.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 4,
+   "latency_ms": 8360.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 2958,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_path LIKE '%lsass.exe' OR parent_process_path LIKE '%lsass.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 5,
+   "latency_ms": 8469.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3028,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'lsass.exe' OR parent_process_name = 'lsass.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 6,
+   "latency_ms": 8671.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3098,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_path LIKE '%lsass.exe' OR parent_process_path LIKE '%lsass.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 7,
+   "latency_ms": 8610.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3168,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'lsass.exe' OR parent_process_name = 'lsass.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 8,
+   "latency_ms": 8625.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3238,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name LIKE '%lsass.exe' OR parent_process_name LIKE '%lsass.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 9,
+   "latency_ms": 8656.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3308,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'lsass.exe' OR parent_process_name = 'lsass.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 10,
+   "latency_ms": 8687.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3378,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'lsass.exe' OR parent_process_name = 'lsass.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 11,
+   "latency_ms": 8672.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3448,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'lsass.exe' OR parent_process_name = 'lsass.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 12,
+   "latency_ms": 8766.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3518,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'lsass.exe' OR parent_process_name = 'lsass.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 13,
+   "latency_ms": 8937.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3588,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'lsass.exe' OR parent_process_name = 'lsass.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 14,
+   "latency_ms": 9109.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3658,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_path, parent_process_path FROM process_events WHERE process_name = 'lsass.exe' OR parent_process_name = 'lsass.exe';"
+   },
+   "completion_tokens": 47,
+   "index": 15,
+   "latency_ms": 8922.0,
+   "observation": "process_path | parent_process_path\n(0 rows)",
+   "prompt_tokens": 3728,
+   "thought": "",
+   "tool": "run_sql"
+  }
+ ],
+ "submitted_columns": null,
+ "submitted_row_status": null,
+ "submitted_rows": null,
+ "submitted_sql": null,
+ "tactic": "TA0006",
+ "task_id": "cred_access_005",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 124.4
+}

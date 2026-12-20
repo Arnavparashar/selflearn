@@ -133,12 +133,27 @@ def test_clean_splits_have_no_issues() -> None:
     assert validate_splits(splits, [_task("a"), _task("b"), _task("c")]) == []
 
 
+HELD_OUT_DATASETS = {"empire_uac_shellapi_fodhelper", "empire_shell_net_local_users"}
+
+
 def test_repository_task_files_are_consistent() -> None:
     tasks = load_tasks(PROJECT_TASKS / "tasks.jsonl")
     splits = load_splits(PROJECT_TASKS / "splits.json")
+    # The splits cover every task exactly once (no overlap, no unknown or unassigned id).
     assert validate_splits(splits, tasks) == []
-    assert all(t.notes.startswith("SAMPLE:") for t in tasks)
-    assert sorted(t.tier for t in tasks) == ["easy", "easy", "hard", "medium", "medium"]
+    assert len({t.task_id for t in tasks}) == len(tasks)
+
+    by_id = {t.task_id: t for t in tasks}
+    held_out_ids = {t.task_id for t in tasks if t.dataset in HELD_OUT_DATASETS}
+    # The test split is exactly the held-out datasets; learning and regression never touch them.
+    assert held_out_ids
+    assert set(splits.test) == held_out_ids
+    for name in ("learning", "regression"):
+        assert not {by_id[i].dataset for i in getattr(splits, name)} & HELD_OUT_DATASETS, name
+    # Every split has every difficulty tier.
+    for name in ("learning", "regression", "test"):
+        tiers = {by_id[i].tier for i in getattr(splits, name)}
+        assert tiers == {"easy", "medium", "hard"}, name
 
 
 def test_db_file_is_unchanged_by_validation(db_dir: Path) -> None:

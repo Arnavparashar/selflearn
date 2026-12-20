@@ -283,9 +283,9 @@ def test_process_routing(raw_file: Path, tmp_path: Path) -> None:
     build_database([raw_file], out)
     rows = _rows(
         out,
-        "SELECT ts, host, source, user, process_guid, process_name, process_id, "
-        "parent_process_guid, parent_process_name, parent_process_id, command_line "
-        "FROM process_events ORDER BY event_id",
+        "SELECT ts, host, source, user, process_guid, process_name, process_path, process_id, "
+        "parent_process_guid, parent_process_name, parent_process_path, parent_process_id, "
+        "command_line FROM process_events ORDER BY event_id",
     )
     assert len(rows) == 5
     assert rows[0] == (
@@ -294,9 +294,11 @@ def test_process_routing(raw_file: Path, tmp_path: Path) -> None:
         "sysmon",
         "LAB\\bob",
         CMD_GUID,
+        "cmd.exe",
         "C:\\Windows\\System32\\cmd.exe",
         100,
         EXPLORER_GUID,
+        "explorer.exe",
         "C:\\Windows\\explorer.exe",
         50,
         "cmd.exe /c whoami",
@@ -304,10 +306,13 @@ def test_process_routing(raw_file: Path, tmp_path: Path) -> None:
     # Security 4688: no guids, hex pids parsed, user falls back to the subject, and the local
     # stamp plus the learned host offset gives UTC.
     assert rows[2][:5] == ("2020-01-01 10:00:11.000", "WS5.lab.local", "security", "LAB\\bob", None)
-    assert (rows[2][6], rows[2][7], rows[2][9]) == (0x12D8, None, 0x17D4)
+    assert (rows[2][7], rows[2][8], rows[2][11]) == (0x12D8, None, 0x17D4)
+    # Security rows get the file name and the full path from NewProcessName / ParentProcessName.
+    assert rows[2][5:7] == ("rundll32.exe", "C:\\Windows\\System32\\rundll32.exe")
+    assert rows[2][9:11] == ("powershell.exe", "C:\\Windows\\System32\\powershell.exe")
     # TimeCreated keeps its milliseconds.
     assert rows[3][0] == "2020-01-01 10:00:14.500"
-    assert (rows[3][2], rows[3][6], rows[3][9]) == ("security", 0x10, 0x20)
+    assert (rows[3][2], rows[3][7], rows[3][11]) == ("security", 0x10, 0x20)
 
 
 def test_sysmon_process_with_guid_but_no_pid(raw_file: Path, tmp_path: Path) -> None:
@@ -322,11 +327,11 @@ def test_sysmon_process_with_guid_but_no_pid(raw_file: Path, tmp_path: Path) -> 
     # The guid still links the child to its parent row.
     parent = _rows(
         out,
-        "SELECT p.process_name FROM process_events c JOIN process_events p "
+        "SELECT p.process_name, p.process_path FROM process_events c JOIN process_events p "
         "ON p.process_guid = c.parent_process_guid WHERE c.process_guid = ?",
         (WHOAMI_GUID,),
     )
-    assert parent == [("C:\\Windows\\System32\\cmd.exe",)]
+    assert parent == [("cmd.exe", "C:\\Windows\\System32\\cmd.exe")]
 
 
 def test_source_column_tells_duplicate_launches_apart(raw_file: Path, tmp_path: Path) -> None:
@@ -405,10 +410,11 @@ def test_process_access_joins_process_events_on_guid(raw_file: Path, tmp_path: P
     build_database([raw_file], out)
     rows = _rows(
         out,
-        "SELECT p.command_line, p.parent_process_name FROM process_access_events a "
+        "SELECT p.command_line, p.parent_process_name, p.parent_process_path "
+        "FROM process_access_events a "
         "JOIN process_events p ON p.process_guid = a.source_process_guid",
     )
-    assert rows == [("cmd.exe /c whoami", "C:\\Windows\\explorer.exe")]
+    assert rows == [("cmd.exe /c whoami", "explorer.exe", "C:\\Windows\\explorer.exe")]
 
 
 def test_host_with_no_sysmon_records_lines_up_with_collector_timestamp(
@@ -582,6 +588,26 @@ def test_ties_break_on_file_name_then_line(tmp_path: Path) -> None:
         ("from_a",),
         ("from_b",),
     ]
+
+
+@pytest.mark.parametrize(
+    ("image", "name", "path"),
+    [
+        ("C:\\Windows\\System32\\cmd.exe", "cmd.exe", "C:\\Windows\\System32\\cmd.exe"),
+        ("C:/Windows/cmd.exe", "cmd.exe", "C:/Windows/cmd.exe"),
+        ("System", "System", "System"),
+        ("C:\\Windows\\", "C:\\Windows\\", "C:\\Windows\\"),
+        ("-", None, None),
+    ],
+)
+def test_process_name_is_the_file_name_and_path_is_the_full_value(
+    tmp_path: Path, image: str, name: str | None, path: str | None
+) -> None:
+    rec = _sysmon(1, "2020-01-01 10:00:00.000", "2020-01-01 06:00:00", Image=image)
+    src = _write(tmp_path / "a.json", [rec])
+    out = tmp_path / "out.sqlite"
+    build_database([src], out)
+    assert _rows(out, "SELECT process_name, process_path FROM process_events") == [(name, path)]
 
 
 def test_unparseable_ids_become_null(tmp_path: Path) -> None:

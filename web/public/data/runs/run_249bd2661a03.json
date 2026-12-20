@@ -1,0 +1,100 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 95,
+ "dataset": "covenant_psremoting_command",
+ "f1": 1.0,
+ "gold_columns": [
+  "host",
+  "src_ip",
+  "COUNT(*)"
+ ],
+ "gold_row_status": [
+  "matched",
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "WORKSTATION5.theshire.local",
+   "172.18.39.5",
+   3
+  ],
+  [
+   "WORKSTATION6.theshire.local",
+   "172.18.39.5",
+   3
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 17719.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "passed",
+ "passed": true,
+ "precision": 1.0,
+ "prompt_tokens": 7174,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_249bd2661a03",
+ "split": "regression",
+ "started_at": "2026-11-03T10:58:42.998+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT host, src_ip, COUNT(*) AS count FROM network_events WHERE dst_port = 5985 GROUP BY host, src_ip;"
+   },
+   "completion_tokens": 48,
+   "index": 1,
+   "latency_ms": 8969.0,
+   "observation": "host | src_ip | count\nWORKSTATION5.theshire.local | 172.18.39.5 | 3\nWORKSTATION6.theshire.local | 172.18.39.5 | 3\n(2 rows)",
+   "prompt_tokens": 3528,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT host, src_ip, COUNT(*) AS count FROM network_events WHERE dst_port = 5985 GROUP BY host, src_ip;"
+   },
+   "completion_tokens": 47,
+   "index": 2,
+   "latency_ms": 8750.0,
+   "observation": "Submitted. Verdict: passed.\nhost | src_ip | count\nWORKSTATION5.theshire.local | 172.18.39.5 | 3\nWORKSTATION6.theshire.local | 172.18.39.5 | 3\n(2 rows)",
+   "prompt_tokens": 3646,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "host",
+  "src_ip",
+  "count"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "matched"
+ ],
+ "submitted_rows": [
+  [
+   "WORKSTATION5.theshire.local",
+   "172.18.39.5",
+   3
+  ],
+  [
+   "WORKSTATION6.theshire.local",
+   "172.18.39.5",
+   3
+  ]
+ ],
+ "submitted_sql": "SELECT host, src_ip, COUNT(*) AS count FROM network_events WHERE dst_port = 5985 GROUP BY host, src_ip;",
+ "tactic": "TA0008",
+ "task_id": "lateral_movement_003",
+ "tier": "medium",
+ "verification": {
+  "f1": 1.0,
+  "passed": true,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "wall_s": 17.7
+}

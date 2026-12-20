@@ -1,0 +1,84 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 65,
+ "dataset": "psh_lsass_memory_dump_comsvcs",
+ "f1": 0.6666666666666666,
+ "gold_columns": [
+  "user"
+ ],
+ "gold_row_status": [
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "WORKSTATION5\\wardog"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 13048.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.5,
+ "prompt_tokens": 5556,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_455f40b8418b",
+ "split": "regression",
+ "started_at": "2026-11-03T10:54:30.312+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT user FROM process_events WHERE command_line LIKE '%MiniDump%';"
+   },
+   "completion_tokens": 33,
+   "index": 1,
+   "latency_ms": 6735.0,
+   "observation": "user\nWORKSTATION5\\wardog\nWORKSTATION5\\wardog\n(2 rows)",
+   "prompt_tokens": 2745,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT user FROM process_events WHERE command_line LIKE '%MiniDump%';"
+   },
+   "completion_tokens": 32,
+   "index": 2,
+   "latency_ms": 6313.0,
+   "observation": "Submitted. Verdict: wrong_result.\nuser\nWORKSTATION5\\wardog\nWORKSTATION5\\wardog\n(2 rows)",
+   "prompt_tokens": 2811,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "user"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "WORKSTATION5\\wardog"
+  ],
+  [
+   "WORKSTATION5\\wardog"
+  ]
+ ],
+ "submitted_sql": "SELECT user FROM process_events WHERE command_line LIKE '%MiniDump%';",
+ "tactic": "TA0006",
+ "task_id": "cred_access_002",
+ "tier": "easy",
+ "verification": {
+  "f1": 0.6666666666666666,
+  "passed": false,
+  "precision": 0.5,
+  "recall": 1.0
+ },
+ "wall_s": 13.1
+}

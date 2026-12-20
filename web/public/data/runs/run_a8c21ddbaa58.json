@@ -1,0 +1,169 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 417,
+ "dataset": "empire_schtasks_creation_standard_user",
+ "f1": 0.0,
+ "gold_columns": [
+  "json_extract(raw_json, '$.TaskName')",
+  "json_extract(raw_json, '$.SubjectUserName')"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "\\MordorSchtask",
+   "pgustavo"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 89235.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 31784,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_a8c21ddbaa58",
+ "split": "learning",
+ "started_at": "2026-11-03T09:41:50.084+00:00",
+ "steps": 9,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT process_name, user FROM process_events WHERE process_name = 'schtasks.exe';"
+   },
+   "completion_tokens": 37,
+   "index": 1,
+   "latency_ms": 8657.0,
+   "observation": "process_name | user\n(0 rows)",
+   "prompt_tokens": 3289,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT command_line, user FROM process_events WHERE process_name = 'schtasks.exe';"
+   },
+   "completion_tokens": 36,
+   "index": 2,
+   "latency_ms": 8093.0,
+   "observation": "command_line | user\n(0 rows)",
+   "prompt_tokens": 3346,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_name, user FROM process_events WHERE action = 'create';"
+   },
+   "completion_tokens": 32,
+   "index": 3,
+   "latency_ms": 7516.0,
+   "observation": "SQL error: no such column: action",
+   "prompt_tokens": 3403,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "table": "process_events"
+   },
+   "completion_tokens": 21,
+   "index": 4,
+   "latency_ms": 5984.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nsource TEXT\nuser TEXT\nprocess_guid TEXT\nprocess_name TEXT\nprocess_id INTEGER\nparent_process_guid TEXT\nparent_process_name TEXT\nparent_process_id INTEGER\ncommand_line TEXT",
+   "prompt_tokens": 3456,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "query": "SELECT process_name, user FROM process_events WHERE process_name = 'schtasks.exe';"
+   },
+   "completion_tokens": 36,
+   "index": 5,
+   "latency_ms": 8125.0,
+   "observation": "process_name | user\n(0 rows)",
+   "prompt_tokens": 3535,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT process_name, user FROM process_events WHERE command_line LIKE '%/TN%';"
+   },
+   "completion_tokens": 35,
+   "index": 6,
+   "latency_ms": 8109.0,
+   "observation": "process_name | user\nC:\\Windows\\System32\\schtasks.exe | THESHIRE\\pgustavo\nC:\\Windows\\System32\\schtasks.exe | THESHIRE\\pgustavo\n(2 rows)",
+   "prompt_tokens": 3592,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {},
+   "completion_tokens": 73,
+   "index": 7,
+   "latency_ms": 14015.0,
+   "observation": "You did not call a tool. Reply with exactly one tool call: explore with run_sql, or finish with submit_answer.",
+   "prompt_tokens": 3686,
+   "thought": "",
+   "tool": "(none)"
+  },
+  {
+   "args": {},
+   "completion_tokens": 73,
+   "index": 8,
+   "latency_ms": 14454.0,
+   "observation": "You did not call a tool. Reply with exactly one tool call: explore with run_sql, or finish with submit_answer.",
+   "prompt_tokens": 3721,
+   "thought": "",
+   "tool": "(none)"
+  },
+  {
+   "args": {
+    "sql": "SELECT SUBSTR(command_line, INSTR(command_line, '/TN') + 3, INSTR(command_line, '/TR') - INSTR(command_line, '/TN') - 3) AS task_name, user FROM process_events WHERE command_line LIKE '%/TN%';"
+   },
+   "completion_tokens": 74,
+   "index": 9,
+   "latency_ms": 14282.0,
+   "observation": "Submitted. Verdict: wrong_result.\ntask_name | user\n MordorSchtask  | THESHIRE\\pgustavo\n MordorSchtask  | THESHIRE\\pgustavo\n(2 rows)",
+   "prompt_tokens": 3756,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "task_name",
+  "user"
+ ],
+ "submitted_row_status": [
+  "extra",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   " MordorSchtask ",
+   "THESHIRE\\pgustavo"
+  ],
+  [
+   " MordorSchtask ",
+   "THESHIRE\\pgustavo"
+  ]
+ ],
+ "submitted_sql": "SELECT SUBSTR(command_line, INSTR(command_line, '/TN') + 3, INSTR(command_line, '/TR') - INSTR(command_line, '/TN') - 3) AS task_name, user FROM process_events WHERE command_line LIKE '%/TN%';",
+ "tactic": "TA0003",
+ "task_id": "persistence_006",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 89.6
+}

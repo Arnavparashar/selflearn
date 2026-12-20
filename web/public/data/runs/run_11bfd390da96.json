@@ -1,0 +1,84 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 69,
+ "dataset": "empire_launcher_vbs",
+ "f1": 0.6666666666666666,
+ "gold_columns": [
+  "parent_process_path"
+ ],
+ "gold_row_status": [
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\wscript.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 21515.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.5,
+ "prompt_tokens": 6994,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_11bfd390da96",
+ "split": "learning",
+ "started_at": "2026-11-03T09:29:55.955+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT parent_process_name FROM process_events WHERE command_line LIKE '%-enc%';"
+   },
+   "completion_tokens": 35,
+   "index": 1,
+   "latency_ms": 13078.0,
+   "observation": "parent_process_name\nC:\\Windows\\System32\\wscript.exe\nC:\\Windows\\System32\\wscript.exe\n(2 rows)",
+   "prompt_tokens": 3459,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT parent_process_name FROM process_events WHERE command_line LIKE '%-enc%';"
+   },
+   "completion_tokens": 34,
+   "index": 2,
+   "latency_ms": 8437.0,
+   "observation": "Submitted. Verdict: wrong_result.\nparent_process_name\nC:\\Windows\\System32\\wscript.exe\nC:\\Windows\\System32\\wscript.exe\n(2 rows)",
+   "prompt_tokens": 3535,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "parent_process_name"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\System32\\wscript.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\wscript.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT parent_process_name FROM process_events WHERE command_line LIKE '%-enc%';",
+ "tactic": "TA0002",
+ "task_id": "execution_001",
+ "tier": "easy",
+ "verification": {
+  "f1": 0.6666666666666666,
+  "passed": false,
+  "precision": 0.5,
+  "recall": 1.0
+ },
+ "wall_s": 21.5
+}

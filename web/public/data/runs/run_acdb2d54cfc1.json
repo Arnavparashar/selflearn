@@ -1,0 +1,106 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 139,
+ "dataset": "empire_uac_shellapi_fodhelper",
+ "f1": 0.0,
+ "gold_columns": [
+  "process_path",
+  "process_path",
+  "process_path"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\fodhelper.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 24968.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 7480,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_acdb2d54cfc1",
+ "split": "test",
+ "started_at": "2026-11-03T11:05:19.135+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT parent_process_path, parent_process_path, parent_process_path FROM process_events WHERE process_name = 'whoami.exe' AND command_line LIKE '%\"C:\\windows\\system32\\whoami.exe\" /groups%';"
+   },
+   "completion_tokens": 65,
+   "index": 1,
+   "latency_ms": 11453.0,
+   "observation": "parent_process_path | parent_process_path | parent_process_path\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n(4 rows)",
+   "prompt_tokens": 3580,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT parent_process_path AS parent, parent_process_path AS grandparent, parent_process_path AS great_grandparent FROM process_events WHERE process_name = 'whoami.exe' AND command_line LIKE '%\"C:\\windows\\system32\\whoami.exe\" /groups%';"
+   },
+   "completion_tokens": 74,
+   "index": 2,
+   "latency_ms": 13515.0,
+   "observation": "Submitted. Verdict: wrong_result.\nparent | grandparent | great_grandparent\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n(4 rows)",
+   "prompt_tokens": 3900,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "parent",
+  "grandparent",
+  "great_grandparent"
+ ],
+ "submitted_row_status": [
+  "extra",
+  "extra",
+  "extra",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT parent_process_path AS parent, parent_process_path AS grandparent, parent_process_path AS great_grandparent FROM process_events WHERE process_name = 'whoami.exe' AND command_line LIKE '%\"C:\\windows\\system32\\whoami.exe\" /groups%';",
+ "tactic": "TA0004",
+ "task_id": "priv_esc_006",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 25.0
+}

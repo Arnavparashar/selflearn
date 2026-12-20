@@ -1,0 +1,84 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2b",
+ "completion_tokens": 71,
+ "dataset": "psh_lsass_memory_dump_comsvcs",
+ "f1": 0.6666666666666666,
+ "gold_columns": [
+  "process_path"
+ ],
+ "gold_row_status": [
+  "matched"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\rundll32.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 14657.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.5,
+ "prompt_tokens": 5560,
+ "prompt_version": "v1",
+ "recall": 1.0,
+ "run_id": "run_7d2c016793c8",
+ "split": "learning",
+ "started_at": "2026-11-03T11:09:39.993+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT process_path FROM process_events WHERE command_line LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 36,
+   "index": 1,
+   "latency_ms": 7578.0,
+   "observation": "process_path\nC:\\Windows\\System32\\rundll32.exe\nC:\\Windows\\System32\\rundll32.exe\n(2 rows)",
+   "prompt_tokens": 2740,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT process_path FROM process_events WHERE command_line LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 35,
+   "index": 2,
+   "latency_ms": 7079.0,
+   "observation": "Submitted. Verdict: wrong_result.\nprocess_path\nC:\\Windows\\System32\\rundll32.exe\nC:\\Windows\\System32\\rundll32.exe\n(2 rows)",
+   "prompt_tokens": 2820,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "process_path"
+ ],
+ "submitted_row_status": [
+  "matched",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\System32\\rundll32.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\rundll32.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT process_path FROM process_events WHERE command_line LIKE '%comsvcs.dll%';",
+ "tactic": "TA0006",
+ "task_id": "cred_access_001",
+ "tier": "easy",
+ "verification": {
+  "f1": 0.6666666666666666,
+  "passed": false,
+  "precision": 0.5,
+  "recall": 1.0
+ },
+ "wall_s": 14.7
+}

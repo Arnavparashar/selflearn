@@ -12,6 +12,9 @@ agent:
   query_timeout_s: 10
   retrieval_top_k: 5
   memory_token_budget: 1500
+  temperature: 0.0
+  max_reply_tokens: 1024
+  max_observation_chars: 1500
 improve:
   reference_attempts: 3
   min_cluster_size: 3
@@ -23,9 +26,16 @@ gates:
 models:
   actor:
     base_url: http://localhost:11434/v1
-    model: qwen3:8b
+    # Created from ollama/Modelfile: ollama create huntloop-qwen3-8b -f ollama/Modelfile
+    model: huntloop-qwen3-8b
     api_key_env: null
-    timeout_s: 120
+    timeout_s: 600
+    seed: 0
+    # Must match PARAMETER num_ctx in ollama/Modelfile (the OpenAI-compatible API cannot set it).
+    context_tokens: 16384
+    # "ollama": think=false is sent as reasoning_effort "none" (the only switch that works on
+    # Ollama's /v1/chat/completions; its "think" field is ignored there).
+    thinking_control: ollama
   reflector:
     base_url: https://integrate.api.nvidia.com/v1
     model: CHANGE_ME

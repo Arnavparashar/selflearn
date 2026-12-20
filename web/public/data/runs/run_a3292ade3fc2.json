@@ -1,0 +1,213 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 276,
+ "dataset": "covenant_psremoting_command",
+ "f1": 0.0,
+ "gold_columns": [
+  "json_extract(raw_json, '$.ProcessName')",
+  "json_extract(raw_json, '$.SubjectUserName')",
+  "json_extract(raw_json, '$.TargetUserName')",
+  "json_extract(raw_json, '$.TargetServerName')"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe",
+   "pgustavo",
+   "pgustavo",
+   "WORKSTATION6"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 68999.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 30222,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_a3292ade3fc2",
+ "split": "learning",
+ "started_at": "2026-11-03T09:46:34.868+00:00",
+ "steps": 8,
+ "steps_detail": [
+  {
+   "args": {
+    "table": "logon_events"
+   },
+   "completion_tokens": 22,
+   "index": 1,
+   "latency_ms": 7093.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nuser TEXT\nlogon_type INTEGER\nsource_ip TEXT\nstatus TEXT",
+   "prompt_tokens": 3496,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "table": "process_events"
+   },
+   "completion_tokens": 20,
+   "index": 2,
+   "latency_ms": 5828.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nsource TEXT\nuser TEXT\nprocess_guid TEXT\nprocess_name TEXT\nprocess_id INTEGER\nparent_process_guid TEXT\nparent_process_name TEXT\nparent_process_id INTEGER\ncommand_line TEXT",
+   "prompt_tokens": 3554,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "table": "network_events"
+   },
+   "completion_tokens": 20,
+   "index": 3,
+   "latency_ms": 6125.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nprocess_guid TEXT\nprocess_id INTEGER\nsrc_ip TEXT\nsrc_port INTEGER\ndst_ip TEXT\ndst_port INTEGER\nprotocol TEXT",
+   "prompt_tokens": 3633,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "table": "file_events"
+   },
+   "completion_tokens": 20,
+   "index": 4,
+   "latency_ms": 6047.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nprocess_guid TEXT\nprocess_id INTEGER\nfile_path TEXT\naction TEXT",
+   "prompt_tokens": 3702,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "table": "registry_events"
+   },
+   "completion_tokens": 20,
+   "index": 5,
+   "latency_ms": 5953.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nprocess_guid TEXT\nprocess_id INTEGER\nkey_path TEXT\nvalue_name TEXT\naction TEXT",
+   "prompt_tokens": 3759,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "table": "process_access_events"
+   },
+   "completion_tokens": 21,
+   "index": 6,
+   "latency_ms": 6078.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nsource_process_guid TEXT\nsource_process_id INTEGER\nsource_image TEXT\ntarget_process_guid TEXT\ntarget_process_id INTEGER\ntarget_image TEXT\ngranted_access TEXT\ncall_trace TEXT",
+   "prompt_tokens": 3820,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT process_events.process_name, logon_events.user, logon_events.host, logon_events.source_ip FROM logon_events JOIN process_events ON logon_events.host = process_events.host WHERE logon_events.status = 'success' AND logon_events.logon_type = 3;"
+   },
+   "completion_tokens": 77,
+   "index": 7,
+   "latency_ms": 15078.0,
+   "observation": "process_name | user | host | source_ip\nC:\\Windows\\System32\\taskhostw.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Windows\\servicing\\TrustedInstaller.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Windows\\WinSxS\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.18362.957_none_5f2e9e6258ea82f2\\TiWorker.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Windows\\System32\\wsmprovhost.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Program Files\\WindowsApps\\microsoft.windowscommunicationsapps_16005.11029.20108.0_x64__8wekyb3d8bbwe\\HxTsr.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Windows\\System32\\RuntimeBroker.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Windows\\System32\\SearchProtocolHost.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Windows\\System32\\SearchFilterHost.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\n(8 rows)",
+   "prompt_tokens": 3900,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT DISTINCT process_events.process_name, logon_events.user, logon_events.host, logon_events.source_ip FROM logon_events JOIN process_events ON logon_events.host = process_events.host WHERE logon_events.status = 'success' AND logon_events.logon_type = 3;"
+   },
+   "completion_tokens": 76,
+   "index": 8,
+   "latency_ms": 16797.0,
+   "observation": "Submitted. Verdict: wrong_result.\nprocess_name | user | host | source_ip\nC:\\Windows\\System32\\taskhostw.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Windows\\servicing\\TrustedInstaller.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Windows\\WinSxS\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.18362.957_none_5f2e9e6258ea82f2\\TiWorker.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Windows\\System32\\wsmprovhost.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Program Files\\WindowsApps\\microsoft.windowscommunicationsapps_16005.11029.20108.0_x64__8wekyb3d8bbwe\\HxTsr.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Windows\\System32\\RuntimeBroker.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Windows\\System32\\SearchProtocolHost.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\nC:\\Windows\\System32\\SearchFilterHost.exe | THESHIRE.LOCAL\\pgustavo | WORKSTATION6.theshire.local | NULL\n(8 rows)",
+   "prompt_tokens": 4358,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "process_name",
+  "user",
+  "host",
+  "source_ip"
+ ],
+ "submitted_row_status": [
+  "extra",
+  "extra",
+  "extra",
+  "extra",
+  "extra",
+  "extra",
+  "extra",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\System32\\taskhostw.exe",
+   "THESHIRE.LOCAL\\pgustavo",
+   "WORKSTATION6.theshire.local",
+   null
+  ],
+  [
+   "C:\\Windows\\servicing\\TrustedInstaller.exe",
+   "THESHIRE.LOCAL\\pgustavo",
+   "WORKSTATION6.theshire.local",
+   null
+  ],
+  [
+   "C:\\Windows\\WinSxS\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.18362.957_none_5f2e9e6258ea82f2\\TiWorker.exe",
+   "THESHIRE.LOCAL\\pgustavo",
+   "WORKSTATION6.theshire.local",
+   null
+  ],
+  [
+   "C:\\Windows\\System32\\wsmprovhost.exe",
+   "THESHIRE.LOCAL\\pgustavo",
+   "WORKSTATION6.theshire.local",
+   null
+  ],
+  [
+   "C:\\Program Files\\WindowsApps\\microsoft.windowscommunicationsapps_16005.11029.20108.0_x64__8wekyb3d8bbwe\\HxTsr.exe",
+   "THESHIRE.LOCAL\\pgustavo",
+   "WORKSTATION6.theshire.local",
+   null
+  ],
+  [
+   "C:\\Windows\\System32\\RuntimeBroker.exe",
+   "THESHIRE.LOCAL\\pgustavo",
+   "WORKSTATION6.theshire.local",
+   null
+  ],
+  [
+   "C:\\Windows\\System32\\SearchProtocolHost.exe",
+   "THESHIRE.LOCAL\\pgustavo",
+   "WORKSTATION6.theshire.local",
+   null
+  ],
+  [
+   "C:\\Windows\\System32\\SearchFilterHost.exe",
+   "THESHIRE.LOCAL\\pgustavo",
+   "WORKSTATION6.theshire.local",
+   null
+  ]
+ ],
+ "submitted_sql": "SELECT DISTINCT process_events.process_name, logon_events.user, logon_events.host, logon_events.source_ip FROM logon_events JOIN process_events ON logon_events.host = process_events.host WHERE logon_events.status = 'success' AND logon_events.logon_type = 3;",
+ "tactic": "TA0008",
+ "task_id": "lateral_movement_006",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 69.3
+}

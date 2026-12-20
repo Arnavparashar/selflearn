@@ -1,0 +1,236 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 691,
+ "dataset": "empire_launcher_vbs",
+ "f1": 0.0,
+ "gold_columns": [
+  "source_image"
+ ],
+ "gold_row_status": [
+  "missing",
+  "missing",
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\windows\\System32\\WScript.exe"
+  ],
+  [
+   "C:\\windows\\system32\\csrss.exe"
+  ],
+  [
+   "C:\\windows\\system32\\conhost.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 146158.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "step_limit",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 58800,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_5dbde769a655",
+ "split": "regression",
+ "started_at": "2026-11-03T09:48:59.218+00:00",
+ "steps": 15,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 47,
+   "index": 1,
+   "latency_ms": 9750.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 3465,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 2,
+   "latency_ms": 9282.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 3530,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 3,
+   "latency_ms": 9453.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 3595,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 4,
+   "latency_ms": 9422.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 3660,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 5,
+   "latency_ms": 9453.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 3725,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 6,
+   "latency_ms": 9578.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 3790,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 7,
+   "latency_ms": 9688.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 3855,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 8,
+   "latency_ms": 9750.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 3920,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 9,
+   "latency_ms": 9719.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 3985,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 10,
+   "latency_ms": 9812.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 4050,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 11,
+   "latency_ms": 9907.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 4115,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 12,
+   "latency_ms": 9891.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 4180,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 13,
+   "latency_ms": 10000.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 4245,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 14,
+   "latency_ms": 10187.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 4310,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT DISTINCT source_image FROM process_access_events WHERE granted_access = '0x1fffff' AND source_image LIKE '%-enc%';"
+   },
+   "completion_tokens": 46,
+   "index": 15,
+   "latency_ms": 10266.0,
+   "observation": "source_image\n(0 rows)",
+   "prompt_tokens": 4375,
+   "thought": "",
+   "tool": "run_sql"
+  }
+ ],
+ "submitted_columns": null,
+ "submitted_row_status": null,
+ "submitted_rows": null,
+ "submitted_sql": null,
+ "tactic": "TA0002",
+ "task_id": "execution_005",
+ "tier": "medium",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 146.5
+}

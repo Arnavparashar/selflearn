@@ -1,0 +1,228 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 661,
+ "dataset": "psh_lsass_memory_dump_comsvcs",
+ "f1": 0.0,
+ "gold_columns": [
+  "file_path"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 120079.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "step_limit",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 47820,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_366aa7d23b96",
+ "split": "learning",
+ "started_at": "2026-11-03T10:35:37.140+00:00",
+ "steps": 15,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 45,
+   "index": 1,
+   "latency_ms": 8360.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 2747,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 2,
+   "latency_ms": 7813.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 2810,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 3,
+   "latency_ms": 7797.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 2873,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 4,
+   "latency_ms": 7781.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 2936,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 5,
+   "latency_ms": 7718.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 2999,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 6,
+   "latency_ms": 7875.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 3062,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 7,
+   "latency_ms": 7937.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 3125,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 8,
+   "latency_ms": 7984.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 3188,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 9,
+   "latency_ms": 7875.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 3251,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 10,
+   "latency_ms": 8000.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 3314,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 11,
+   "latency_ms": 8157.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 3377,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 12,
+   "latency_ms": 8125.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 3440,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 13,
+   "latency_ms": 8203.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 3503,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 14,
+   "latency_ms": 8219.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 3566,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "query": "SELECT file_path FROM file_events WHERE file_path LIKE '%.dmp' AND file_path LIKE '%comsvcs.dll%';"
+   },
+   "completion_tokens": 44,
+   "index": 15,
+   "latency_ms": 8235.0,
+   "observation": "file_path\n(0 rows)",
+   "prompt_tokens": 3629,
+   "thought": "",
+   "tool": "run_sql"
+  }
+ ],
+ "submitted_columns": null,
+ "submitted_row_status": null,
+ "submitted_rows": null,
+ "submitted_sql": null,
+ "tactic": "TA0006",
+ "task_id": "cred_access_003",
+ "tier": "medium",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 120.2
+}

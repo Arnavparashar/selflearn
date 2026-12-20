@@ -1,0 +1,99 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v1",
+ "completion_tokens": 139,
+ "dataset": "empire_launcher_vbs",
+ "f1": 0.0,
+ "gold_columns": [
+  "process_path",
+  "parent_process_path"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\wscript.exe",
+   "C:\\Windows\\explorer.exe"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 27343.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 7156,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_668a3e4d036f",
+ "split": "learning",
+ "started_at": "2026-11-03T09:41:22.576+00:00",
+ "steps": 2,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT p1.process_name AS parent_image_path, p2.process_name AS grandparent_image_path FROM process_events p1 JOIN process_events p2 ON p1.parent_process_id = p2.process_id WHERE p1.command_line LIKE '%-enc%';"
+   },
+   "completion_tokens": 70,
+   "index": 1,
+   "latency_ms": 13781.0,
+   "observation": "parent_image_path | grandparent_image_path\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\wscript.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\wscript.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\wscript.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\wscript.exe\n(4 rows)",
+   "prompt_tokens": 3471,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT p1.process_name AS parent_image_path, p2.process_name AS grandparent_image_path FROM process_events p1 JOIN process_events p2 ON p1.parent_process_id = p2.process_id WHERE p1.command_line LIKE '%-enc%';"
+   },
+   "completion_tokens": 69,
+   "index": 2,
+   "latency_ms": 13562.0,
+   "observation": "Submitted. Verdict: wrong_result.\nparent_image_path | grandparent_image_path\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\wscript.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\wscript.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\wscript.exe\nC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | C:\\Windows\\System32\\wscript.exe\n(4 rows)",
+   "prompt_tokens": 3685,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "parent_image_path",
+  "grandparent_image_path"
+ ],
+ "submitted_row_status": [
+  "extra",
+  "extra",
+  "extra",
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\wscript.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\wscript.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\wscript.exe"
+  ],
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "C:\\Windows\\System32\\wscript.exe"
+  ]
+ ],
+ "submitted_sql": "SELECT p1.process_name AS parent_image_path, p2.process_name AS grandparent_image_path FROM process_events p1 JOIN process_events p2 ON p1.parent_process_id = p2.process_id WHERE p1.command_line LIKE '%-enc%';",
+ "tactic": "TA0002",
+ "task_id": "execution_006",
+ "tier": "hard",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 27.4
+}

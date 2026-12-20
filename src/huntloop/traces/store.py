@@ -40,7 +40,10 @@ CREATE TABLE IF NOT EXISTS runs (
     passed INTEGER,
     precision REAL,
     recall REAL,
-    f1 REAL
+    f1 REAL,
+    batch TEXT NOT NULL DEFAULT '',
+    prompt_version TEXT NOT NULL DEFAULT '',
+    outcome TEXT
 );
 CREATE TABLE IF NOT EXISTS steps (
     run_id TEXT NOT NULL REFERENCES runs (run_id),
@@ -56,6 +59,13 @@ CREATE TABLE IF NOT EXISTS steps (
 );
 CREATE INDEX IF NOT EXISTS idx_runs_task ON runs (task_id);
 """
+
+# Columns added after the first schema; a store file made earlier gets them on open.
+_ADDED_RUN_COLUMNS = {
+    "batch": "TEXT NOT NULL DEFAULT ''",
+    "prompt_version": "TEXT NOT NULL DEFAULT ''",
+    "outcome": "TEXT",
+}
 
 
 class StepRecord(BaseModel):
@@ -88,6 +98,9 @@ class RunRecord(BaseModel):
     precision: float | None = None
     recall: float | None = None
     f1: float | None = None
+    batch: str = ""
+    prompt_version: str = ""
+    outcome: str | None = None
     steps: list[StepRecord] = []
 
 
@@ -101,7 +114,7 @@ def _json_default(value: object) -> str:
 
 def _now() -> str:
     """Return the current UTC time as ISO 8601 text."""
-    return datetime.now(UTC).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="milliseconds")
 
 
 class TraceStore:
@@ -118,6 +131,11 @@ class TraceStore:
         self._con.row_factory = sqlite3.Row
         self._con.execute("PRAGMA foreign_keys = ON")
         self._con.executescript(_SCHEMA)
+        have = {row["name"] for row in self._con.execute("PRAGMA table_info(runs)")}
+        with self._con:
+            for column, definition in _ADDED_RUN_COLUMNS.items():
+                if column not in have:
+                    self._con.execute(f"ALTER TABLE runs ADD COLUMN {column} {definition}")
 
     def __enter__(self) -> Self:
         """Enter the context manager."""
@@ -151,6 +169,9 @@ class TraceStore:
         reflector_model: str,
         memory_version: int,
         retrieved_item_ids: Sequence[str],
+        *,
+        batch: str = "",
+        prompt_version: str = "",
     ) -> str:
         """Record the start of a run.
 
@@ -161,6 +182,8 @@ class TraceStore:
             reflector_model: Model id of the reflector model.
             memory_version: Memory store version in use.
             retrieved_item_ids: Ids of the memory items put in the prompt.
+            batch: Name of the batch of runs this belongs to.
+            prompt_version: Version of the system prompt the agent used.
 
         Returns:
             The new run id (``run_`` plus 12 hex characters).
@@ -169,7 +192,8 @@ class TraceStore:
         with self._con:
             self._con.execute(
                 "INSERT INTO runs (run_id, task_id, mode, actor_model, reflector_model, "
-                "memory_version, retrieved_item_ids, started_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                "memory_version, retrieved_item_ids, started_at, batch, prompt_version) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     run_id,
                     task_id,
@@ -179,6 +203,8 @@ class TraceStore:
                     memory_version,
                     json.dumps(list(retrieved_item_ids)),
                     _now(),
+                    batch,
+                    prompt_version,
                 ),
             )
         return run_id
@@ -221,13 +247,16 @@ class TraceStore:
         run_id: str,
         answer_rows: Sequence[Sequence[object]],
         verification: VerificationResult,
+        *,
+        outcome: str | None = None,
     ) -> None:
         """Store the final answer and verdict.
 
         Args:
             run_id: An existing run.
-            answer_rows: Rows the agent submitted.
+            answer_rows: Rows the agent submitted (empty if it never submitted a result).
             verification: The verifier's verdict and scores.
+            outcome: How the run ended (for example ``passed`` or ``step_limit``).
 
         Raises:
             ValueError: If the run does not exist.
@@ -236,7 +265,7 @@ class TraceStore:
         with self._con:
             self._con.execute(
                 "UPDATE runs SET finished_at = ?, answer_rows = ?, passed = ?, precision = ?, "
-                "recall = ?, f1 = ? WHERE run_id = ?",
+                "recall = ?, f1 = ?, outcome = ? WHERE run_id = ?",
                 (
                     _now(),
                     json.dumps([list(row) for row in answer_rows], default=_json_default),
@@ -244,6 +273,7 @@ class TraceStore:
                     verification.precision,
                     verification.recall,
                     verification.f1,
+                    outcome,
                     run_id,
                 ),
             )
@@ -270,6 +300,9 @@ class TraceStore:
             precision=row["precision"],
             recall=row["recall"],
             f1=row["f1"],
+            batch=row["batch"],
+            prompt_version=row["prompt_version"],
+            outcome=row["outcome"],
             steps=[
                 StepRecord(
                     index=s["step_index"],
@@ -307,6 +340,7 @@ class TraceStore:
         task_id: str | None = None,
         mode: Mode | None = None,
         memory_version: int | None = None,
+        batch: str | None = None,
     ) -> list[RunRecord]:
         """List runs, oldest first.
 
@@ -314,6 +348,7 @@ class TraceStore:
             task_id: Only runs of this task.
             mode: Only runs in this mode.
             memory_version: Only runs that used this memory store version.
+            batch: Only runs in this batch.
 
         Returns:
             Matching runs with their steps.
@@ -323,6 +358,7 @@ class TraceStore:
             ("task_id", task_id),
             ("mode", mode),
             ("memory_version", memory_version),
+            ("batch", batch),
         ):
             if value is not None:
                 clauses.append(f"{column} = ?")

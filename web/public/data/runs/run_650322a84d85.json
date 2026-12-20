@@ -1,0 +1,108 @@
+{
+ "actor_model": "huntloop-qwen3-8b",
+ "batch": "baseline-v2",
+ "completion_tokens": 127,
+ "dataset": "empire_uac_shellapi_fodhelper",
+ "f1": 0.0,
+ "gold_columns": [
+  "process_path",
+  "dst_ip"
+ ],
+ "gold_row_status": [
+  "missing"
+ ],
+ "gold_rows": [
+  [
+   "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "10.10.10.5"
+  ]
+ ],
+ "is_latest": true,
+ "latency_ms": 28001.0,
+ "memory_version": 0,
+ "mode": "baseline",
+ "outcome": "wrong_result",
+ "passed": false,
+ "precision": 0.0,
+ "prompt_tokens": 14690,
+ "prompt_version": "v1",
+ "recall": 0.0,
+ "run_id": "run_650322a84d85",
+ "split": "test",
+ "started_at": "2026-11-03T11:04:51.075+00:00",
+ "steps": 4,
+ "steps_detail": [
+  {
+   "args": {
+    "query": "SELECT process_path, dst_ip FROM network_events WHERE dst_port = 80;"
+   },
+   "completion_tokens": 36,
+   "index": 1,
+   "latency_ms": 7516.0,
+   "observation": "SQL error: no such column: process_path",
+   "prompt_tokens": 3575,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "table": "network_events"
+   },
+   "completion_tokens": 21,
+   "index": 2,
+   "latency_ms": 5578.0,
+   "observation": "event_id INTEGER\nts TEXT\nhost TEXT\nprocess_guid TEXT\nprocess_id INTEGER\nsrc_ip TEXT\nsrc_port INTEGER\ndst_ip TEXT\ndst_port INTEGER\nprotocol TEXT",
+   "prompt_tokens": 3632,
+   "thought": "",
+   "tool": "describe_table"
+  },
+  {
+   "args": {
+    "query": "SELECT src_ip, dst_ip FROM network_events WHERE dst_port = 80;"
+   },
+   "completion_tokens": 35,
+   "index": 3,
+   "latency_ms": 7422.0,
+   "observation": "src_ip | dst_ip\n172.18.39.5 | 10.10.10.5\n(1 rows)",
+   "prompt_tokens": 3701,
+   "thought": "",
+   "tool": "run_sql"
+  },
+  {
+   "args": {
+    "sql": "SELECT src_ip, dst_ip FROM network_events WHERE dst_port = 80;"
+   },
+   "completion_tokens": 35,
+   "index": 4,
+   "latency_ms": 7485.0,
+   "observation": "Submitted. Verdict: wrong_result.\nsrc_ip | dst_ip\n172.18.39.5 | 10.10.10.5\n(1 rows)",
+   "prompt_tokens": 3782,
+   "thought": "",
+   "tool": "submit_answer"
+  }
+ ],
+ "submitted_columns": [
+  "src_ip",
+  "dst_ip"
+ ],
+ "submitted_row_status": [
+  "extra"
+ ],
+ "submitted_rows": [
+  [
+   "172.18.39.5",
+   "10.10.10.5"
+  ]
+ ],
+ "submitted_sql": "SELECT src_ip, dst_ip FROM network_events WHERE dst_port = 80;",
+ "tactic": "TA0004",
+ "task_id": "priv_esc_005",
+ "tier": "medium",
+ "verification": {
+  "f1": 0.0,
+  "passed": false,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "wall_s": 28.0
+}
